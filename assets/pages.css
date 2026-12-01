@@ -1,0 +1,16 @@
+/* 静态页面（关于/联系/隐私/条款）共用样式，配合 /assets/site.css */
+.page-main{max-width:880px;padding-top:40px;padding-bottom:72px}
+.page-hero{padding:16px 0 24px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.page-hero h1{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 10px}
+.page-hero .lead{margin:0;color:var(--muted)}
+.legal{padding-top:20px;line-height:1.85;color:#1e293b}
+.legal h2{margin:30px 0 10px;font-size:1.25rem;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.legal h3{margin:22px 0 8px;font-size:1.05rem}
+.legal ul{padding-left:1.4em;margin:0 0 1em}
+.legal li{margin:.3em 0}
+.legal p{margin:0 0 1em}
+.legal .muted{color:var(--muted);font-size:.92rem}
+.legal a{color:var(--brand)}
+.contact-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.contact-list li{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.contact-list strong{display:block;margin-bottom:4px}

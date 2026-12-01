@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mwwz与halcon在精度上的对比：补充与修正 - MWWZTech 开发笔记</title>
+<meta name="description" content="1. 待测试图像生成说明 - 旋转中心固定于图像中心 (320,240) ，始终不变。 - 生成的旋转矩形关于旋转中心对称，且适用于任意角度。 使用 gen rectangle2 contour xld 算子验证对称性，如下图所示： 2. …">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2026/06/06/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94%EF%BC%9A%E8%A1%A5%E5%85%85%E4%B8%8E%E4%BF%AE%E6%AD%A3.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="mwwz与halcon在精度上的对比：补充与修正 - MWWZTech 开发笔记">
+<meta property="og:description" content="1. 待测试图像生成说明 - 旋转中心固定于图像中心 (320,240) ，始终不变。 - 生成的旋转矩形关于旋转中心对称，且适用于任意角度。 使用 gen rectangle2 contour xld 算子验证对称性，如下图所示： 2. …">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2026/06/06/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94%EF%BC%9A%E8%A1%A5%E5%85%85%E4%B8%8E%E4%BF%AE%E6%AD%A3.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2026-06-06 · shape match · mwwz</p>
+  <h1>mwwz与halcon在精度上的对比：补充与修正</h1>
+  <div class="post-content"><h2>1. 待测试图像生成说明</h2>
+<ul>
+<li><p>旋转中心固定于图像中心<code>(320,240)</code>，始终不变。</p>
+</li>
+<li><p>生成的旋转矩形关于旋转中心对称，且适用于任意角度。</p>
+</li>
+</ul>
+<p>使用<code>gen_rectangle2_contour_xld</code>算子验证对称性，如下图所示：</p>
+<p><img src="/images/gen_rect2_xld_0.png" alt="gen_rectangle2_contour_xld 22.5" title="gen_rectangle2_contour_xld 22.5" /></p>
+<p><img src="/images/gen_rect2_xld_1.png" alt="gen_rectangle2_contour_xld 75" title="gen_rectangle2_contour_xld 75" /></p>
+<h2>2. halcon中的两种坐标系</h2>
+<ul>
+<li><p><strong>Pixel Centered（标准坐标系）</strong>：原点位于左上角像素的中心。</p>
+</li>
+<li><p><strong>Edge Centered（像素坐标系）</strong>：原点位于左上角像素的左上角。</p>
+</li>
+</ul>
+<p>上一篇博客中，<code>find_shape_model</code>返回的<code>（x,y）</code>为像素坐标系下的坐标。使用<code>affine_trans_pixel</code>对其进行转换，对比结果如下：</p>
+<p><img src="/images/result_ls2.png" alt="result" title="result" /></p>
+<p><img src="/images/hls_a.png" alt="halcon-a" title="halcon-a" /></p>
+<p><img src="/images/hls_b.png" alt="halcon-b" title="halcon-b" /></p>
+<p><img src="/images/hls_c.png" alt="halcon-c" title="halcon-c" /></p>
+<p><img src="/images/hls_d.png" alt="halcon-d" title="halcon-d" /></p>
+<p><img src="/images/hls_e.png" alt="halcon-e" title="halcon-e" /></p>
+<h2>立即下载</h2>
+<p><strong><a href="https://www.mwwztech.com/">下载地址</a></strong></p>
+</div>
+  <nav class="post-nav"><a href="/blog/2026/06/04/mwwz与halcon在精度上的对比.html">← mwwz与halcon在精度上的对比</a>
+<a href="/blog/2026/06/08/mwwz与halcon在精度上的对比：终结篇.html">mwwz与halcon在精度上的对比：终结篇 →</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

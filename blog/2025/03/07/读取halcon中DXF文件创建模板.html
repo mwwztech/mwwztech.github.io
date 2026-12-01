@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>读取halcon中DXF文件创建模板 - MWWZTech 开发笔记</title>
+<meta name="description" content="halcon中的DXF文件 在HDevelop的帮助窗口里，选择“算子”标签页，输入 dxf ，一共出现四个算子： - read contour xld dxf ：Read XLD contours from a DXF file. - r…">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2025/03/07/%E8%AF%BB%E5%8F%96halcon%E4%B8%ADDXF%E6%96%87%E4%BB%B6%E5%88%9B%E5%BB%BA%E6%A8%A1%E6%9D%BF.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="读取halcon中DXF文件创建模板 - MWWZTech 开发笔记">
+<meta property="og:description" content="halcon中的DXF文件 在HDevelop的帮助窗口里，选择“算子”标签页，输入 dxf ，一共出现四个算子： - read contour xld dxf ：Read XLD contours from a DXF file. - r…">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2025/03/07/%E8%AF%BB%E5%8F%96halcon%E4%B8%ADDXF%E6%96%87%E4%BB%B6%E5%88%9B%E5%BB%BA%E6%A8%A1%E6%9D%BF.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2025-03-07 · shape match · mwwz</p>
+  <h1>读取halcon中DXF文件创建模板</h1>
+  <div class="post-content"><h2>halcon中的DXF文件</h2>
+<p>在HDevelop的帮助窗口里，选择“算子”标签页，输入<code>dxf</code>，一共出现四个算子：</p>
+<p><img src="/images/dxf_0.png" alt="dxf相关算子" title="dxf相关算子" /></p>
+<ul>
+<li><strong>read_contour_xld_dxf</strong>：Read XLD contours from a DXF file.</li>
+<li><strong>read_polygon_xld_dxf</strong>：Read XLD polygons from a DXF file.</li>
+<li><strong>write_contour_xld_dxf</strong>：Write XLD contours to a file in DXF format.</li>
+<li><strong>write_polygon_xld_dxf</strong>：Write XLD polygons to a file in DXF format.</li>
+</ul>
+<p><strong>XLDs</strong>（eXtended Line Descriptions，扩展线描述）是HALCON中特定的图标对象，用于表示亚像素精度的轮廓和多边形(Hcont, Hpoly)。</p>
+<p>从上述描述可知，XLD主要包含轮廓和多边形两种类型，四个算子的功能分别为<strong>从DXF文件读取XLD对象</strong> 、<strong>将XLD对象写入DXF文件</strong> 。</p>
+<p>在<strong>DeepSeek</strong>中输入<code>C++读取DXF文件并解析</code>得到如下代码：</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+
+// 定义一个结构体来存储DXF文件中的实体
+struct DxfEntity {
+    std::string type;
+    std::map&lt;int, std::string&gt; properties;
+};
+
+// 读取DXF文件并解析
+std::vector&lt;DxfEntity&gt; readDxfFile(const std::string&amp; filePath) {
+    std::ifstream file(filePath);
+    std::vector&lt;DxfEntity&gt; entities;
+    DxfEntity currentEntity;
+    bool inEntity = false;
+
+    if (!file.is_open()) {
+        std::cerr &lt;&lt; &quot;无法打开文件: &quot; &lt;&lt; filePath &lt;&lt; std::endl;
+        return entities;
+    }
+
+    std::string line;
+    while (std::getline(file, line)) {
+        // 去除行首尾的空白字符
+        line.erase(0, line.find_first_not_of(&quot; \t\r\n&quot;));
+        line.erase(line.find_last_not_of(&quot; \t\r\n&quot;) + 1);
+
+        if (line.empty()) continue;
+
+        // 解析组码和值
+        int groupCode = std::stoi(line);
+        std::string value;
+        if (std::getline(file, value)) {
+            value.erase(0, value.find_first_not_of(&quot; \t\r\n&quot;));
+            value.erase(value.find_last_not_of(&quot; \t\r\n&quot;) + 1);
+
+            if (groupCode == 0) {
+                // 新的实体开始
+                if (inEntity) {
+                    entities.push_back(currentEntity);
+                    currentEntity = DxfEntity();
+                }
+                currentEntity.type = value;
+                inEntity = true;
+            } else {
+                // 添加属性到当前实体
+                currentEntity.properties[groupCode] = value;
+            }
+        }
+    }
+
+    // 添加最后一个实体
+    if (inEntity) {
+        entities.push_back(currentEntity);
+    }
+
+    file.close();
+    return entities;
+}
+
+// 打印解析的实体
+void printEntities(const std::vector&lt;DxfEntity&gt;&amp; entities) {
+    for (const auto&amp; entity : entities) {
+        std::cout &lt;&lt; &quot;实体类型: &quot; &lt;&lt; entity.type &lt;&lt; std::endl;
+        for (const auto&amp; prop : entity.properties) {
+            std::cout &lt;&lt; &quot;  组码: &quot; &lt;&lt; prop.first &lt;&lt; &quot;, 值: &quot; &lt;&lt; prop.second &lt;&lt; std::endl;
+        }
+        std::cout &lt;&lt; std::endl;
+    }
+}
+
+int main() {
+    std::string filePath = &quot;example.dxf&quot;;
+    std::vector&lt;DxfEntity&gt; entities = readDxfFile(filePath);
+    printEntities(entities);
+    return 0;
+}
+</code></pre>
+<p>利用上述代码，分别读取由<strong>write_contour_xld_dxf</strong> 和<strong>write_polygon_xld_dxf</strong> 保存的DXF文件，输出结果如下：</p>
+<p><img src="/images/dxf_1.png" alt="dxf contour" title="dxf contour" />
+<img src="/images/dxf_2.png" alt="dxf polygon" title="dxf polygon" /></p>
+<p>不难看出，<strong>POLYLINE</strong> 标示每一个XLD对象的开始，其后的<strong>VERTEX</strong> 即为XLD中的顶点，10，20，30分别对应<strong>X，Y，Z</strong> 坐标，1040对应<strong>edge_direction</strong> ，对于轮廓可以提取到<code>(X,Y,edge_direction)</code>，对于多边形可以提取到<code>(X,Y)</code>，基于这些信息，即可创建模板。</p>
+<h2>使用DXF文件创建模板</h2>
+<p><strong>mwwz</strong>图像库支持从轮廓或者多边形创建模板，读取halcon的DXF文件后，解析出位置、方向等信息，即可创建适用于<strong>mwwz</strong>的模板。此项功能已加入测试软件。需要注意的是，轮廓本身自带方向，而多边形仅包含顶点位置信息，其方向需要额外指定。在测试软件中加载模板时，<strong>多边形模板+</strong> 表示方向在轮廓的右侧，<strong>多边形模板-</strong> 表示方向在轮廓的左侧，此外<strong>形状模板(*.shm)</strong> 与halcon并不兼容。</p>
+<p><a href="https://pan.baidu.com/s/1FP6wA8KOwCYJhKI1cc93xg?pwd=aabb">测试软件下载地址</a></p>
+<p><img src="/images/dxf_3.png" alt="dxf contour" title="dxf contour" />
+<img src="/images/dxf_4.png" alt="dxf polygon" title="dxf polygon" /></p>
+</div>
+  <nav class="post-nav"><a href="/blog/2025/02/23/相机标定(张正友标定法).html">← 相机标定(张正友标定法)</a>
+<a href="/blog/2025/07/26/对halcon形状匹配算法的一点分析.html">对halcon形状匹配算法的一点分析 →</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于椭圆的研究 - MWWZTech 开发笔记</title>
+<meta name="description" content="点到椭圆的距离 平面内任意一点P到椭圆E的最短与最长距离，其实质是以点P为圆心，与E相切的两个圆的半径。具体的求解过程利用如下事实，假设椭圆与圆的切点为Q，构造直线PQ，PQ与Q点在椭圆的切向量垂直，再联立椭圆方程，便可求出直线PQ与椭圆的…">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2024/11/15/%E5%85%B3%E4%BA%8E%E6%A4%AD%E5%9C%86%E7%9A%84%E7%A0%94%E7%A9%B6.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="关于椭圆的研究 - MWWZTech 开发笔记">
+<meta property="og:description" content="点到椭圆的距离 平面内任意一点P到椭圆E的最短与最长距离，其实质是以点P为圆心，与E相切的两个圆的半径。具体的求解过程利用如下事实，假设椭圆与圆的切点为Q，构造直线PQ，PQ与Q点在椭圆的切向量垂直，再联立椭圆方程，便可求出直线PQ与椭圆的…">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2024/11/15/%E5%85%B3%E4%BA%8E%E6%A4%AD%E5%9C%86%E7%9A%84%E7%A0%94%E7%A9%B6.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2024-11-15 · ellipse · mwwz</p>
+  <h1>关于椭圆的研究</h1>
+  <div class="post-content"><h2>点到椭圆的距离</h2>
+<p>平面内任意一点P到椭圆E的最短与最长距离，其实质是以点P为圆心，与E相切的两个圆的半径。具体的求解过程利用如下事实，假设椭圆与圆的切点为Q，构造直线PQ，PQ与Q点在椭圆的切向量垂直，再联立椭圆方程，便可求出直线PQ与椭圆的交点。通过化简最后得到一个一元四次方程，所以其精确解是求一元四次方程的根，可以分解为如下形式去求解</p>
+<div style="text-align: center;">
+$$
+\begin{align}x^4+ax^3+bx^2+cx+d=(x^2+p_1x+q_1)(x^2+p_2x+q_2)\end{align}
+$$
+</div>
+
+<p><img src="/images/ellipse_dist_0.png" alt="示例图片" /></p>
+<p><img src="/images/ellipse_dist_1.png" alt="示例图片" />
+关于最短距离，也可以用其他方法去近似，毕竟求解一元四次方程的代价是昂贵的，大概有两个办法去近似，这在halcon中的<a href="https://www.mvtec.com/doc/halcon/12/en/dist_ellipse_contour_xld.html">dist_ellipse_contour_xld 算子</a>也有提到，一种是使用PF1+PF2-2a代替；一种是使用点P与点Q的距离代替，Q为PF1、PF2的角平分线与椭圆交点。其中F1、F2是椭圆的两个焦点。此外还有一种办法，就是Sampson Error，定义如下</p>
+<p><img src="/images/ellipse_dist_2.png" alt="示例图片" /></p>
+<h2>椭圆周长</h2>
+<p>椭圆周长公式如下，实际上是一个定积分计算，不会计算的可以使用boost库， 除了能够得到椭圆周长的精确值，定积分的计算也可以解决椭圆等分问题，等分之后，椭圆每一段的弧长都相等，这在建立椭圆卡尺时很有用。</p>
+<div style="text-align: center;">
+$$
+\begin{align} C&=4\int_{0}^{\frac{\pi}{2}}\sqrt{a^2sin^{2}(\theta)+b^2cos^{2}(\theta)}d\theta\\ &=4\int_{0}^{\frac{\pi}{2}}\sqrt{a^2(1-cos^{2}(\theta))+b^2cos^{2}(\theta)}d\theta\\ &=4a\int_{0}^{\frac{\pi}{2}}\sqrt{1-e^2cos^{2}(\theta)}d\theta  \\
+&=4a\int_{0}^{\frac{\pi}{2}}\sqrt{1-e^2sin^{2}(\theta)}d\theta\end{align}
+$$
+</div>
+
+<p><img src="/images/ellipse_dist_3.png" alt="示例图片" /></p>
+<h2>椭圆拟合</h2>
+<p>opencv里的椭圆拟合函数并不是很好使，参照文献<a href="https://www.semanticscholar.org/paper/Numerically-Stable-Direct-Least-Squares-Fitting-of-oy-Flusser/9a8607575ba9c6016e9f3db5e52f5ed4d14d5dfd">Numerically Stable Direct Least Squares Fitting of Ellipses</a>实现会好很多，该方法是数值稳定的，对于只占椭圆很小一段比例的圆弧效果很好。</p>
+<p><img src="/images/ellipse_dist_4.png" alt="示例图片" /></p>
+<p><img src="/images/ellipse_dist_5.png" alt="示例图片" /></p>
+</div>
+  <nav class="post-nav"><span></span>
+<a href="/blog/2025/02/23/相机标定(张正友标定法).html">相机标定(张正友标定法) →</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

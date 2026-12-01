@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开发笔记 - MWWZTech</title>
+<meta name="description" content="MWWZTech 开发笔记：机器视觉、形状模板匹配、2D 测量、区域形态学与工程实践。">
+<link rel="canonical" href="https://www.mwwztech.com/blog/">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="开发笔记 - MWWZTech">
+<meta property="og:description" content="MWWZTech 开发笔记：机器视觉、形状模板匹配、2D 测量、区域形态学与工程实践。">
+<meta property="og:url" content="https://www.mwwztech.com/blog/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-index">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<section class="blog-hero">
+  <p class="eyebrow">开发笔记</p>
+  <h1>机器视觉与算法工程笔记</h1>
+  <p class="lead">形状模板匹配、2D 测量、区域形态学，以及 C / C++ / C# / Python 的工程实践。共 20 篇。</p>
+  <p class="lead">本博客由 MWWZTech 团队维护，记录真实的算法实现与工程问题；你可以通过 <a href="/about.html">关于我们</a> 了解团队，或 <a href="/contact.html">联系我们</a> 交流。也欢迎 <a href="/blog/feed.xml">订阅 RSS</a>。</p>
+</section>
+<div class="post-list">
+<article class="post-item">
+  <p class="post-meta">2026-10-15 · shape match</p>
+  <h2><a href="/blog/2026/10/15/HALCON-Perspective-Deformable-Matching-实现.html">HALCON Perspective Deformable Matching 实现</a></h2>
+  <p class="post-excerpt">继实现 find local deformable model 之后，我们继续实现 find planar uncalib deformable model （平面可变形模板匹配）。 这个算子的实现相对简单。与局部匹配需要将特征点划分为多个…</p>
+  <a class="read-more" href="/blog/2026/10/15/HALCON-Perspective-Deformable-Matching-实现.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2026-09-02 · shape match</p>
+  <h2><a href="/blog/2026/09/02/HALCON-Local-Deformable-Matching-实现(二).html">HALCON Local Deformable Matching 实现(二)</a></h2>
+  <p class="post-excerpt">经过一段时间的编码与调试，我终于完成了 find local deformable model（局部可变形模板匹配） 的第一个可用版本。开发过程中遇到了不少问题，好在有AI的帮助，大部分问题都顺利解决了。下面主要总结一下开发过程中遇到的几个…</p>
+  <a class="read-more" href="/blog/2026/09/02/HALCON-Local-Deformable-Matching-实现(二).html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2026-08-11 · shape match</p>
+  <h2><a href="/blog/2026/08/11/HALCON-Local-Deformable-Matching-实现(一).html">HALCON Local Deformable Matching 实现(一)</a></h2>
+  <p class="post-excerpt">find local deformable model 是 HALCON 中用于处理局部形变的模板匹配算子。为了理解其背后的局部形变建模思想，本文参考 Hofhauser、Steger 和 Navab 提出的 Edge-Based Temp…</p>
+  <a class="read-more" href="/blog/2026/08/11/HALCON-Local-Deformable-Matching-实现(一).html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2026-07-08 · shape match</p>
+  <h2><a href="/blog/2026/07/08/复现-Halcon-经典例程：find_shape_model_max_deformation.hdev.html">复现 Halcon 经典例程：find_shape_model_max_deformation.hdev</a></h2>
+  <p class="post-excerpt">例程说明 find shape model max deformation.hdev 通过对比实验，直观展示了是否允许变形（ max deformation ）对搜索轻微变形物体的影响。该例程使用 MVTec Logo 作为模板，在一系列不…</p>
+  <a class="read-more" href="/blog/2026/07/08/复现-Halcon-经典例程：find_shape_model_max_deformation.hdev.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2026-06-18 · shape match</p>
+  <h2><a href="/blog/2026/06/18/关于mwwz视觉库内存泄漏、卡死闪退问题的说明.html">关于mwwz视觉库内存泄漏、卡死闪退问题的说明</a></h2>
+  <p class="post-excerpt">关于内存泄漏 1. mwwz视觉库不存在内存泄漏 基于以下两点事实： - 算法经过专业内存泄漏检测工具验证，若存在内存泄漏，工具会明确输出泄漏的字节数与地址。 - 算法经过最多 100万次 或 连续24小时 不间断运行测试，期间使用 Pro…</p>
+  <a class="read-more" href="/blog/2026/06/18/关于mwwz视觉库内存泄漏、卡死闪退问题的说明.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2026-06-11 · shape match</p>
+  <h2><a href="/blog/2026/06/11/mwwz与halcon在精度上的对比：HDevelop官方例程验证.html">mwwz与halcon在精度上的对比：HDevelop官方例程验证</a></h2>
+  <p class="post-excerpt">为了进一步评估 mwwz 与 halcon 的形状匹配精度，我使用 HDevelop 中的经典例程 first example shape matching.hdev 进行测试，仅将参数 SubPixel 修改为 least squares…</p>
+  <a class="read-more" href="/blog/2026/06/11/mwwz与halcon在精度上的对比：HDevelop官方例程验证.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2026-06-08 · shape match</p>
+  <h2><a href="/blog/2026/06/08/mwwz与halcon在精度上的对比：终结篇.html">mwwz与halcon在精度上的对比：终结篇</a></h2>
+  <p class="post-excerpt">在 halcon 的 find shape model 算子中， SubPixel 参数提供了 least squares 、 least squares high 和 least squares very high 等选项。不难推测，它们…</p>
+  <a class="read-more" href="/blog/2026/06/08/mwwz与halcon在精度上的对比：终结篇.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2026-06-06 · shape match</p>
+  <h2><a href="/blog/2026/06/06/mwwz与halcon在精度上的对比：补充与修正.html">mwwz与halcon在精度上的对比：补充与修正</a></h2>
+  <p class="post-excerpt">1. 待测试图像生成说明 - 旋转中心固定于图像中心 (320,240) ，始终不变。 - 生成的旋转矩形关于旋转中心对称，且适用于任意角度。 使用 gen rectangle2 contour xld 算子验证对称性，如下图所示： 2. …</p>
+  <a class="read-more" href="/blog/2026/06/06/mwwz与halcon在精度上的对比：补充与修正.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2026-06-04 · shape match</p>
+  <h2><a href="/blog/2026/06/04/mwwz与halcon在精度上的对比.html">mwwz与halcon在精度上的对比</a></h2>
+  <p class="post-excerpt">1. 准备工作 在 HDevelop 中使用以下代码生成模板图像和待测试图像： - 模板图像 ：尺寸为 401×301 ，在中心坐标 (200,150) 处绘制角度为 0 、半宽 160 、半高 110 的矩形。 - 待测试图像 ：尺寸为 …</p>
+  <a class="read-more" href="/blog/2026/06/04/mwwz与halcon在精度上的对比.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2026-05-26 · variation model</p>
+  <h2><a href="/blog/2026/05/26/如何检测两幅图像的微小差异？.html">如何检测两幅图像的微小差异？</a></h2>
+  <p class="post-excerpt">在机器视觉（如 AOI 自动光学检测、印刷包装检测）中，对比两幅图像的微小差异是核心任务。通常，完整的检测链路包含三个核心阶段： 严格对齐 $\rightarrow$ 差异提取 $\rightarrow$ 综合决策 。 📌 核心前提：图像必…</p>
+  <a class="read-more" href="/blog/2026/05/26/如何检测两幅图像的微小差异？.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2026-04-09 · Software Update</p>
+  <h2><a href="/blog/2026/04/09/最近的一些软件更新.html">最近的一些软件更新</a></h2>
+  <p class="post-excerpt">模板匹配 1. 使用最新版OpenCV 4.13.0，将DLL体积精简至10M左右。 - 下图依次对应 32 位 、 64 位 版本。 2. 对比度自动计算分为低、中、高三档，覆盖全场景，无需手动调参。 - 自动计算 对比度(低) 、 对比…</p>
+  <a class="read-more" href="/blog/2026/04/09/最近的一些软件更新.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2025-11-24 · Mask Generation</p>
+  <h2><a href="/blog/2025/11/24/MaskEditor-v2.0.html">MaskEditor v2.0</a></h2>
+  <p class="post-excerpt">本次更新新增了橡皮擦模式，并优化了画笔大小的实时显示功能。 🎯 核心功能模式 1. 移动模式 - 默认状态 ，用于拖动和查看画面 2. 涂鸦模式 - 用于画图操作 - 实时显示画笔大小 3. 橡皮擦模式 - 用于擦除内容 - 实时显示橡皮擦…</p>
+  <a class="read-more" href="/blog/2025/11/24/MaskEditor-v2.0.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2025-11-19 · Mask Generation</p>
+  <h2><a href="/blog/2025/11/19/掩膜制作小工具-MaskEditor.html">掩膜制作小工具 MaskEditor</a></h2>
+  <p class="post-excerpt">自己用Qt开发了一个掩膜制作小工具，便于后续在 TemplateMatchQt.exe 中进行模板创建。 基本操作： - 打开图像后，可使用以下方式交互： - 【鼠标滚轮】：缩放图像 - 【左键拖拽】： - 在移动模式下（小手图标），平移图…</p>
+  <a class="read-more" href="/blog/2025/11/19/掩膜制作小工具-MaskEditor.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2025-11-15 · local deformable</p>
+  <h2><a href="/blog/2025/11/15/局部可变形模板匹配算法的初步实现.html">局部可变形模板匹配算法的初步实现</a></h2>
+  <p class="post-excerpt">让我们首先理解halcon中关于2D可变形模板匹配的三个关键算子的区别： create local deformable model 、 create planar uncalib deformable model 、 create pla…</p>
+  <a class="read-more" href="/blog/2025/11/15/局部可变形模板匹配算法的初步实现.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2025-08-25 · APP</p>
+  <h2><a href="/blog/2025/08/25/模板匹配APP发布.html">模板匹配APP发布</a></h2>
+  <p class="post-excerpt">最近利用空闲时间，将自己开发的模板匹配算法做成了一个APP，在新买的手机上测试了一下，效果还不错。APP下载地址在 文末 。 APP的界面设计如下：上方和下方的 加载图片 按钮分别用于导入模板图像和待匹配图像。图片加载后支持多种手势操作——…</p>
+  <a class="read-more" href="/blog/2025/08/25/模板匹配APP发布.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2025-08-12 · polygon</p>
+  <h2><a href="/blog/2025/08/12/基于扫描线的多边形填充算法.html">基于扫描线的多边形填充算法</a></h2>
+  <p class="post-excerpt">Scan-Line Polygon Fill 扫描线填充算法是计算机图形学中一种高效的填充多边形内部区域的算法。与逐个像素检测的泛洪填充(Flood Fill)或边界填充(Boundary Fill)算法不同，它利用了图形的连贯性，一次处理…</p>
+  <a class="read-more" href="/blog/2025/08/12/基于扫描线的多边形填充算法.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2025-07-26 · shape match</p>
+  <h2><a href="/blog/2025/07/26/对halcon形状匹配算法的一点分析.html">对halcon形状匹配算法的一点分析</a></h2>
+  <p class="post-excerpt">halcon的形状匹配算法执行速度极快，以下面这张图为例，分辨率:2448×2048(500万像素)，角度范围:360°，亚像素:least squares，halcon仅用了10ms左右，如果在程序中调用，最短仅需5 - 6ms，halc…</p>
+  <a class="read-more" href="/blog/2025/07/26/对halcon形状匹配算法的一点分析.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2025-03-07 · shape match</p>
+  <h2><a href="/blog/2025/03/07/读取halcon中DXF文件创建模板.html">读取halcon中DXF文件创建模板</a></h2>
+  <p class="post-excerpt">halcon中的DXF文件 在HDevelop的帮助窗口里，选择“算子”标签页，输入 dxf ，一共出现四个算子： - read contour xld dxf ：Read XLD contours from a DXF file. - r…</p>
+  <a class="read-more" href="/blog/2025/03/07/读取halcon中DXF文件创建模板.html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2025-02-23 · Camera Calibration</p>
+  <h2><a href="/blog/2025/02/23/相机标定(张正友标定法).html">相机标定(张正友标定法)</a></h2>
+  <p class="post-excerpt">相机模型 针孔相机模型（Pinhole Camera Model） - 透视投影，物体离相机越远在图像中看起来越小，能够表现场景的深度信息，平行线在图像中会汇聚到消失点。 远心相机模型（Telecentric Camera Model） -…</p>
+  <a class="read-more" href="/blog/2025/02/23/相机标定(张正友标定法).html">阅读全文 →</a>
+</article>
+<article class="post-item">
+  <p class="post-meta">2024-11-15 · ellipse</p>
+  <h2><a href="/blog/2024/11/15/关于椭圆的研究.html">关于椭圆的研究</a></h2>
+  <p class="post-excerpt">点到椭圆的距离 平面内任意一点P到椭圆E的最短与最长距离，其实质是以点P为圆心，与E相切的两个圆的半径。具体的求解过程利用如下事实，假设椭圆与圆的切点为Q，构造直线PQ，PQ与Q点在椭圆的切向量垂直，再联立椭圆方程，便可求出直线PQ与椭圆的…</p>
+  <a class="read-more" href="/blog/2024/11/15/关于椭圆的研究.html">阅读全文 →</a>
+</article>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

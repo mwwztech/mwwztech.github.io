@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对halcon形状匹配算法的一点分析 - MWWZTech 开发笔记</title>
+<meta name="description" content="halcon的形状匹配算法执行速度极快，以下面这张图为例，分辨率:2448×2048(500万像素)，角度范围:360°，亚像素:least squares，halcon仅用了10ms左右，如果在程序中调用，最短仅需5 - 6ms，halc…">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2025/07/26/%E5%AF%B9halcon%E5%BD%A2%E7%8A%B6%E5%8C%B9%E9%85%8D%E7%AE%97%E6%B3%95%E7%9A%84%E4%B8%80%E7%82%B9%E5%88%86%E6%9E%90.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="对halcon形状匹配算法的一点分析 - MWWZTech 开发笔记">
+<meta property="og:description" content="halcon的形状匹配算法执行速度极快，以下面这张图为例，分辨率:2448×2048(500万像素)，角度范围:360°，亚像素:least squares，halcon仅用了10ms左右，如果在程序中调用，最短仅需5 - 6ms，halc…">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2025/07/26/%E5%AF%B9halcon%E5%BD%A2%E7%8A%B6%E5%8C%B9%E9%85%8D%E7%AE%97%E6%B3%95%E7%9A%84%E4%B8%80%E7%82%B9%E5%88%86%E6%9E%90.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2025-07-26 · shape match · mwwz</p>
+  <h1>对halcon形状匹配算法的一点分析</h1>
+  <div class="post-content"><p>halcon的形状匹配算法执行速度极快，以下面这张图为例，分辨率:2448×2048(500万像素)，角度范围:360°，亚像素:least_squares，halcon仅用了10ms左右，如果在程序中调用，最短仅需5 - 6ms，halcon是如何做到的呢？其底层运用了哪些技术与方法呢？</p>
+<p><img src="/images/vtune_0.png" alt="示例图片" /></p>
+<p>抱着上面的疑问，我下载了intel vtune profiler，这是一个高性能分析工具，可以做热点分析、微架构分析、并行性分析、内存与I/O分析。然后将halcon的匹配过程封装为一个C++函数，在一个线程中循环运行5000次，下图是得到的性能快照以及数据解析。</p>
+<p><img src="/images/vtune_1.png" alt="示例图片" /></p>
+<p><img src="/images/vtune_2.png" alt="示例图片" /></p>
+<p>分析结果显示，除了<strong>Vectorization</strong>这一项，其他表现都很一般，<strong>Vectorization</strong>是<strong>向量化</strong>的意思，用于衡量程序利用CPU的SIMD(单指令多数据)指令集(如SSE、AVX、AVX-512)执行并行计算的效率，这一项几乎达到了100%，可以断定，<strong>Vectorization</strong>起到了决定性的作用，将<strong>Vectorization</strong>的各项展开如下：</p>
+<p><img src="/images/vtune_3.png" alt="示例图片" /></p>
+<p><img src="/images/vtune_4.png" alt="示例图片" /></p>
+<p>不难看出，halcon大量使用了<strong>256-bit</strong>的浮点运算，也就是<strong>AVX/AVX2</strong>指令集，其中单精度浮点运算的<code>99.7%</code>几乎到了极限，双精度浮点运算<strong>128-bit</strong>占比<code>63.2%</code>，其余则为标量运算(Scalar)，占比<code>36.8%</code>。基于以上分析，我开始对自己的算法进行改进，第一步就是使用<strong>AVX/AVX2</strong>指令集，修改之后执行速度有了一定的提升，但是相比halcon还是有很大差距，后面我会继续优化。</p>
+<p><a href="https://pan.baidu.com/s/1FP6wA8KOwCYJhKI1cc93xg?pwd=aabb"><strong>测试程序下载地址</strong></a></p>
+<p><img src="/images/vtune_5.png" alt="示例图片" /></p>
+</div>
+  <nav class="post-nav"><a href="/blog/2025/03/07/读取halcon中DXF文件创建模板.html">← 读取halcon中DXF文件创建模板</a>
+<a href="/blog/2025/08/12/基于扫描线的多边形填充算法.html">基于扫描线的多边形填充算法 →</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

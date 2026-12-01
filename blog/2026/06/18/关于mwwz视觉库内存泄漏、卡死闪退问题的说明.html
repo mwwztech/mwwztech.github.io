@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于mwwz视觉库内存泄漏、卡死闪退问题的说明 - MWWZTech 开发笔记</title>
+<meta name="description" content="关于内存泄漏 1. mwwz视觉库不存在内存泄漏 基于以下两点事实： - 算法经过专业内存泄漏检测工具验证，若存在内存泄漏，工具会明确输出泄漏的字节数与地址。 - 算法经过最多 100万次 或 连续24小时 不间断运行测试，期间使用 Pro…">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2026/06/18/%E5%85%B3%E4%BA%8Emwwz%E8%A7%86%E8%A7%89%E5%BA%93%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F%E3%80%81%E5%8D%A1%E6%AD%BB%E9%97%AA%E9%80%80%E9%97%AE%E9%A2%98%E7%9A%84%E8%AF%B4%E6%98%8E.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="关于mwwz视觉库内存泄漏、卡死闪退问题的说明 - MWWZTech 开发笔记">
+<meta property="og:description" content="关于内存泄漏 1. mwwz视觉库不存在内存泄漏 基于以下两点事实： - 算法经过专业内存泄漏检测工具验证，若存在内存泄漏，工具会明确输出泄漏的字节数与地址。 - 算法经过最多 100万次 或 连续24小时 不间断运行测试，期间使用 Pro…">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2026/06/18/%E5%85%B3%E4%BA%8Emwwz%E8%A7%86%E8%A7%89%E5%BA%93%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F%E3%80%81%E5%8D%A1%E6%AD%BB%E9%97%AA%E9%80%80%E9%97%AE%E9%A2%98%E7%9A%84%E8%AF%B4%E6%98%8E.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2026-06-18 · shape match · mwwz</p>
+  <h1>关于mwwz视觉库内存泄漏、卡死闪退问题的说明</h1>
+  <div class="post-content"><h2>关于内存泄漏</h2>
+<h3>1. mwwz视觉库不存在内存泄漏</h3>
+<p>基于以下两点事实：</p>
+<ul>
+<li><p>算法经过专业内存泄漏检测工具验证，若存在内存泄漏，工具会明确输出泄漏的字节数与地址。</p>
+</li>
+<li><p>算法经过最多<strong>100万次</strong>或<strong>连续24小时</strong>不间断运行测试，期间使用<code>Process Explorer</code>对内存和CPU进行实时监控，内存占用与匹配耗时均保持稳定，几乎无波动。</p>
+</li>
+</ul>
+<p><img src="/images/stress_test.jpg" alt="stress test" title="stress test" /></p>
+<h3>2. 内存泄漏的常见诱因</h3>
+<p>使用过程中若出现内存增长，通常是由于未正确释放资源，常见于以下两种情况：</p>
+<ul>
+<li><p>创建模板后未调用<code>clear_shape_model</code>进行清除。</p>
+</li>
+<li><p>获取匹配结果或模板特征点后，未调用<code>clear_mems</code>释放对应的内存。</p>
+</li>
+</ul>
+<p><strong>总结：</strong>所有创建的模板都需要清除；凡是返回<code>mem_id</code>的接口，均需配对调用<code>clear_mems</code>释放内存。</p>
+<h2>关于程序卡死与闪退</h2>
+<h3>1. 卡死</h3>
+<p>卡死问题多出现在早期版本的<code>TemplateMatch.exe</code>和<code>TemplateMatchQt.exe</code>两个示例程序中。</p>
+<p>主要原因是<strong>界面程序与控制台窗口混合使用</strong>，当控制台窗口获取焦点后再切回界面时，消息循环被阻塞，导致界面无响应。</p>
+<p>该问题属于UI交互层面的问题，<strong>并非算法本身引起</strong>。</p>
+<h3>2. 闪退</h3>
+<p>闪退通常由于内存分配失败或访问越界导致，多发生于处理<strong>大尺寸图像</strong>的场景。</p>
+<p>其中<code>TemplateMatch.exe</code>为<strong>32位程序</strong>，受限于用户态虚拟地址空间(约2GB)，叠加OpenCV的Mat对象本身也有内存限制，极易触发内存分配失败。</p>
+<p><strong>建议：</strong>处理大图时，请优先使用<strong>64位程序<code>TemplateMatchQt.exe</code></strong>，可有效规避寻址空间不足的问题。</p>
+<p>上述卡死与闪退问题，我在早期版本中已修复，后续所有发布版本均默认包含。若仍有问题，欢迎反馈。请放心——<strong>该问题源于UI与控制台的交互机制，算法本身并无缺陷</strong>。</p>
+<h2>立即下载</h2>
+<p><strong><a href="https://www.mwwztech.com/">下载地址</a></strong></p>
+</div>
+  <nav class="post-nav"><a href="/blog/2026/06/11/mwwz与halcon在精度上的对比：HDevelop官方例程验证.html">← mwwz与halcon在精度上的对比：HDevelop官方例程验证</a>
+<a href="/blog/2026/07/08/复现-Halcon-经典例程：find_shape_model_max_deformation.hdev.html">复现 Halcon 经典例程：find_shape_model_max_deformation.hdev →</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+name: Build blog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_posts/**"
+      - "images/**"
+      - "tools/build_blog.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-blog
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install mistune pyyaml
+
+      - name: Build blog
+        run: python tools/build_blog.py
+
+      - name: Commit generated blog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blog sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: rebuild blog"
+            git push
+          fi

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HALCON Perspective Deformable Matching 实现 - MWWZTech 开发笔记</title>
+<meta name="description" content="继实现 find local deformable model 之后，我们继续实现 find planar uncalib deformable model （平面可变形模板匹配）。 这个算子的实现相对简单。与局部匹配需要将特征点划分为多个…">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2026/10/15/HALCON-Perspective-Deformable-Matching-%E5%AE%9E%E7%8E%B0.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="HALCON Perspective Deformable Matching 实现 - MWWZTech 开发笔记">
+<meta property="og:description" content="继实现 find local deformable model 之后，我们继续实现 find planar uncalib deformable model （平面可变形模板匹配）。 这个算子的实现相对简单。与局部匹配需要将特征点划分为多个…">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2026/10/15/HALCON-Perspective-Deformable-Matching-%E5%AE%9E%E7%8E%B0.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2026-10-15 · shape match · mwwz</p>
+  <h1>HALCON Perspective Deformable Matching 实现</h1>
+  <div class="post-content"><p>继实现 <code>find_local_deformable_model</code> 之后，我们继续实现 <code>find_planar_uncalib_deformable_model</code>（平面可变形模板匹配）。</p>
+<p>这个算子的实现相对简单。与局部匹配需要将特征点划分为多个局部 Patch 不同，平面匹配只需要将模板作为一个整体，核心目标是求解其透视变换，即单应性矩阵（Homography）。</p>
+<p>单应性矩阵的计算可以直接使用 OpenCV 提供的 <code>findHomography</code>，因此整体实现并不复杂，主要分为两个步骤：</p>
+<ol>
+<li><strong>顶层初估</strong>：在图像金字塔的最高层估计初始单应性矩阵。</li>
+<li><strong>逐层精炼</strong>：从高层逐步向下，在每一层对单应性矩阵进行修正和优化，直到最底层，得到最终的精确结果。</li>
+</ol>
+<p>目前，MWWZ 视觉库已经实现了 HALCON 中大部分常用的匹配算子。不过在使用方式上，MWWZ 与 HALCON 还是存在一些区别。</p>
+<p>HALCON 的不同匹配算子通常都有对应的模板创建算子，例如不同类型的匹配需要分别创建不同的模板。而在 MWWZ 中，我们将模板创建进行了统一：<strong>所有匹配函数共用一个模板创建函数</strong>。</p>
+<p>模板只需要创建一次，之后可以被不同的匹配算子重复使用，也就是：</p>
+<p><strong>一次创建，多处使用。</strong></p>
+<p>这样不仅减少了模板管理的复杂度，也让不同匹配算法之间的切换更加方便。</p>
+<p><img src="/images/matching_arch.png" alt="matching_arch.png" title="matching_arch.png" />
+<img src="/images/a.png" alt="a.png" title="a.png" />
+<img src="/images/c.png" alt="c.png" title="c.png" /></p>
+</div>
+  <nav class="post-nav"><a href="/blog/2026/09/02/HALCON-Local-Deformable-Matching-实现(二).html">← HALCON Local Deformable Matching 实现(二)</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

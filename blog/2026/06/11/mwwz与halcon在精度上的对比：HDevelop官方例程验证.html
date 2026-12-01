@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mwwz与halcon在精度上的对比：HDevelop官方例程验证 - MWWZTech 开发笔记</title>
+<meta name="description" content="为了进一步评估 mwwz 与 halcon 的形状匹配精度，我使用 HDevelop 中的经典例程 first example shape matching.hdev 进行测试，仅将参数 SubPixel 修改为 least squares…">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2026/06/11/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94%EF%BC%9AHDevelop%E5%AE%98%E6%96%B9%E4%BE%8B%E7%A8%8B%E9%AA%8C%E8%AF%81.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="mwwz与halcon在精度上的对比：HDevelop官方例程验证 - MWWZTech 开发笔记">
+<meta property="og:description" content="为了进一步评估 mwwz 与 halcon 的形状匹配精度，我使用 HDevelop 中的经典例程 first example shape matching.hdev 进行测试，仅将参数 SubPixel 修改为 least squares…">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2026/06/11/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94%EF%BC%9AHDevelop%E5%AE%98%E6%96%B9%E4%BE%8B%E7%A8%8B%E9%AA%8C%E8%AF%81.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2026-06-11 · shape match · mwwz</p>
+  <h1>mwwz与halcon在精度上的对比：HDevelop官方例程验证</h1>
+  <div class="post-content"><p>为了进一步评估<code>mwwz</code>与<code>halcon</code>的形状匹配精度，我使用<code>HDevelop</code>中的经典例程<code>first_example_shape_matching.hdev</code>进行测试，仅将参数<code>SubPixel</code>修改为<code>least_squares_very_high</code>。两者采用相同测试集，测试分为两组：第一组，<code>mwwz</code>在最小二乘拟合时使用部分边缘点；第二组，<code>mwwz</code>使用全部边缘点。测试结果如下：</p>
+<p><img src="/images/result_ls4.png" alt="result-partial" title="result-partial" /></p>
+<p><img src="/images/result_ls5.png" alt="result-all" title="result=all" /></p>
+<p><img src="/images/hls_board_02.png" alt="halcon-board-02" title="halcon-board-02" /></p>
+<p><img src="/images/mls_board_02.png" alt="mwwz-board-02" title="mwwz-board-02" /></p>
+<p><img src="/images/hls_board_05.png" alt="halcon-board-05" title="halcon-board-05" /></p>
+<p><img src="/images/mls_board_05.png" alt="mwwz-board-05" title="mwwz-board-05" /></p>
+<p><img src="/images/hls_board_10.png" alt="halcon-board-10" title="halcon-board-10" /></p>
+<p><img src="/images/mls_board_10.png" alt="mwwz-board-10" title="mwwz-board-10" /></p>
+<h2>立即下载</h2>
+<p><strong><a href="https://www.mwwztech.com/">下载地址</a></strong></p>
+</div>
+  <nav class="post-nav"><a href="/blog/2026/06/08/mwwz与halcon在精度上的对比：终结篇.html">← mwwz与halcon在精度上的对比：终结篇</a>
+<a href="/blog/2026/06/18/关于mwwz视觉库内存泄漏、卡死闪退问题的说明.html">关于mwwz视觉库内存泄漏、卡死闪退问题的说明 →</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

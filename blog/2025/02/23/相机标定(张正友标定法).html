@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相机标定(张正友标定法) - MWWZTech 开发笔记</title>
+<meta name="description" content="相机模型 针孔相机模型（Pinhole Camera Model） - 透视投影，物体离相机越远在图像中看起来越小，能够表现场景的深度信息，平行线在图像中会汇聚到消失点。 远心相机模型（Telecentric Camera Model） -…">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2025/02/23/%E7%9B%B8%E6%9C%BA%E6%A0%87%E5%AE%9A%28%E5%BC%A0%E6%AD%A3%E5%8F%8B%E6%A0%87%E5%AE%9A%E6%B3%95%29.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="相机标定(张正友标定法) - MWWZTech 开发笔记">
+<meta property="og:description" content="相机模型 针孔相机模型（Pinhole Camera Model） - 透视投影，物体离相机越远在图像中看起来越小，能够表现场景的深度信息，平行线在图像中会汇聚到消失点。 远心相机模型（Telecentric Camera Model） -…">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2025/02/23/%E7%9B%B8%E6%9C%BA%E6%A0%87%E5%AE%9A%28%E5%BC%A0%E6%AD%A3%E5%8F%8B%E6%A0%87%E5%AE%9A%E6%B3%95%29.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script>
+window.MathJax = {tex: {inlineMath: [['$','$']], displayMath: [['$$','$$']]}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2025-02-23 · Camera Calibration · mwwz</p>
+  <h1>相机标定(张正友标定法)</h1>
+  <div class="post-content"><h2>相机模型</h2>
+<h3>针孔相机模型（Pinhole Camera Model）</h3>
+<ul>
+<li>透视投影，物体离相机越远在图像中看起来越小，能够表现场景的深度信息，平行线在图像中会汇聚到消失点。</li>
+</ul>
+<h3>远心相机模型（Telecentric Camera Model）</h3>
+<ul>
+<li>平行投影，物体在图像中的大小与其实际大小成正比，无法表现场景的深度信息，平行线在图像中仍然保持平行。</li>
+</ul>
+<h2>坐标系统</h2>
+<h3>1. 世界坐标系（World Coordinate System）</h3>
+<ul>
+<li><strong>定义</strong>：描述物体在三维空间中的位置，通常由用户定义，单位为米或毫米。</li>
+<li><strong>表示</strong>：点 $ P_w = (X_w, Y_w, Z_w) $。</li>
+</ul>
+<h3>2. 相机坐标系（Camera Coordinate System）</h3>
+<ul>
+<li><strong>定义</strong>：以相机光心为原点，Z轴沿光轴方向，X轴和Y轴与图像平面平行，单位为米或毫米。</li>
+<li><strong>表示</strong>：点 $ P_c = (X_c, Y_c, Z_c) $。</li>
+</ul>
+<h3>3. 图像坐标系（Image Coordinate System）</h3>
+<ul>
+<li><strong>定义</strong>：图像平面上的二维坐标系，原点在图像中心，单位为毫米。</li>
+<li><strong>表示</strong>：点 $ P_i = (x_i, y_i) $。</li>
+</ul>
+<h3>4. 像素坐标系（Pixel Coordinate System）</h3>
+<ul>
+<li><strong>定义</strong>：图像在计算机中的表示，原点在左上角，单位为像素。</li>
+<li><strong>表示</strong>：点 $ P_p = (u, v) $。</li>
+</ul>
+<h2>转换公式</h2>
+<p>从世界坐标系到像素坐标系的变换关系为：
+$$
+Z_c\begin{bmatrix}
+u\
+v\
+1
+\end{bmatrix}=\begin{bmatrix}
+s_x&amp;0&amp;u_0\
+0&amp;s_y&amp;v_0\
+0&amp;0&amp;1
+\end{bmatrix}\begin{bmatrix}
+f&amp;0&amp;0\
+0&amp;f&amp;0\
+0&amp;0&amp;1
+\end{bmatrix}\begin{bmatrix}
+\mathbf{R}&amp;\mathbf{t}
+\end{bmatrix}\begin{bmatrix}
+\mathbf{X}_w\
+1
+\end{bmatrix}=\mathbf{K}\begin{bmatrix}
+\mathbf{R}&amp;\mathbf{t}
+\end{bmatrix}\begin{bmatrix}
+\mathbf{X}_w\
+1
+\end{bmatrix}
+$$
+其中相机内参矩阵
+$$\mathbf{K}=\begin{bmatrix}
+\alpha&amp; \gamma&amp;u_0\
+0&amp;\beta&amp;v_0\
+0&amp;0&amp;1
+\end{bmatrix}$$
+$\alpha = s_x f$，$\beta = s_y f$，$\gamma$ 为倾斜因子，通常 $\gamma = 0$。</p>
+<p><strong>简化变换（棋盘格平面 $Z_w = 0$）</strong></p>
+<p>在张正友标定法中，使用棋盘格作为标定物，将棋盘格平面置于世界坐标系的 $Z_w = 0$ 平面上。此时
+$$\begin{bmatrix}
+\mathbf{X}_w\
+1
+\end{bmatrix}=\begin{bmatrix}
+X_w\
+Y_w\
+0\
+1
+\end{bmatrix}$$
+则有：
+$$
+\begin{bmatrix}
+u\
+v\
+1
+\end{bmatrix}=\frac{1}{Z_c}\mathbf{K}\begin{bmatrix}
+\mathbf{r}_1&amp;\mathbf{r}_2&amp;\mathbf{t}
+\end{bmatrix}\begin{bmatrix}
+X_w\
+Y_w\
+0\
+1
+\end{bmatrix}=\lambda\mathbf{K}\begin{bmatrix}
+\mathbf{r}_1&amp;\mathbf{r}_2&amp;\mathbf{t}
+\end{bmatrix}\begin{bmatrix}
+X_w\
+Y_w\
+1
+\end{bmatrix}=\lambda\mathbf{H}\begin{bmatrix}
+X_w\
+Y_w\
+1
+\end{bmatrix}
+$$
+其中 $\lambda=\frac{1}{Z_c}$ 是一个非零尺度因子，$\mathbf{H}=\mathbf{K}\begin{bmatrix}
+\mathbf{r}_1&amp;\mathbf{r}_2&amp;\mathbf{t}
+\end{bmatrix}$ 是一个 $3\times3$ 的单应性矩阵，$\mathbf{r}_1$ 和 $\mathbf{r}_2$ 是旋转矩阵 $\mathbf{R}$ 的前两列。</p>
+<h2>求解单应性矩阵 $\mathbf{H}$</h2>
+<p>对于每一幅棋盘格图像，已知棋盘格角点的世界坐标 $\mathbf{X_w} = [X_w, Y_w, 1]^T$ 和对应的像素坐标 $\mathbf{x}=[u, v, 1]^T$，可以通过最小二乘法求解单应性矩阵 $\mathbf{H}=(h_{ij})$。</p>
+<p>因为 $$\begin{bmatrix}
+u\
+v\
+1
+\end{bmatrix}=\lambda\begin{bmatrix}
+h_{11}&amp;h_{12}&amp;h_{13}\
+h_{21}&amp;h_{22}&amp;h_{23}\
+h_{31}&amp;h_{32}&amp;h_{33}
+\end{bmatrix}\begin{bmatrix}
+X_w\
+Y_w\
+1
+\end{bmatrix}$$，即
+$$
+\begin{cases}
+u=\lambda(h_{11}X_w + h_{12}Y_w+h_{13})\
+v=\lambda(h_{21}X_w + h_{22}Y_w+h_{23})\
+1=\lambda(h_{31}X_w + h_{32}Y_w+h_{33})
+\end{cases}
+$$
+消去 $\lambda$ 可得：</p>
+<p>$$
+\begin{cases}
+u(h_{31}X_w + h_{32}Y_w+h_{33})=h_{11}X_w + h_{12}Y_w+h_{13}\
+v(h_{31}X_w + h_{32}Y_w+h_{33})=h_{21}X_w + h_{22}Y_w+h_{23}
+\end{cases}
+$$
+整理成线性方程组的形式：
+$$
+\begin{bmatrix}
+X_w&amp;Y_w&amp;1&amp;0&amp;0&amp;0&amp;-uX_w&amp;-uY_w&amp;-u\
+0&amp;0&amp;0&amp;X_w&amp;Y_w&amp;1&amp;-vX_w&amp;-vY_w&amp;-v
+\end{bmatrix}\begin{bmatrix}
+h_{11}\
+h_{12}\
+h_{13}\
+h_{21}\
+h_{22}\
+h_{23}\
+h_{31}\
+h_{32}\
+h_{33}
+\end{bmatrix}=\begin{bmatrix}
+0\
+0
+\end{bmatrix}
+$$
+对于 $n$ 个角点，可得到 $2n$ 个方程，写成矩阵形式 $\mathbf{A}\mathbf{h}=\mathbf{0}$，其中 $\mathbf{h}=[h_{11},h_{12},h_{13},h_{21},h_{22},h_{23},h_{31},h_{32},h_{33}]^T$。通过奇异值分解（SVD）求解该线性方程组，取最小奇异值对应的右奇异向量作为 $\mathbf{h}$，从而得到单应性矩阵 $\mathbf{H}$。</p>
+<h2>求解内参矩阵$\mathbf{K}$</h2>
+<p>由于 $\mathbf{H}=\lambda\mathbf{K}\begin{bmatrix}
+\mathbf{r}_1&amp;\mathbf{r}_2&amp;\mathbf{t}
+\end{bmatrix}$，设 $\mathbf{H}=[\mathbf{h}_1,\mathbf{h}_2,\mathbf{h}_3]$，其中 $\mathbf{h}_i$ 是 $\mathbf{H}$ 的第 $i$ 列向量。则有 $\mathbf{h}_1=\lambda\mathbf{K}\mathbf{r}_1$，$\mathbf{h}_2=\lambda\mathbf{K}\mathbf{r}_2$。</p>
+<p>因为旋转矩阵 $\mathbf{R}$ 的列向量是正交的，即 $\mathbf{r_1}^T\mathbf{r_2} = 0$ 且 $|\mathbf{r_1}|=|\mathbf{r_2}| = 1$，所以有：
+$$
+\mathbf{h_1}^T\mathbf{K}^{-T}\mathbf{K}^{-1}\mathbf{h_2} = 0
+$$
+$$
+\mathbf{h_1}^T\mathbf{K}^{-T}\mathbf{K}^{-1}\mathbf{h_1}=\mathbf{h_2}^T\mathbf{K}^{-T}\mathbf{K}^{-1}\mathbf{h_2}
+$$
+设 $$\mathbf{B}=\mathbf{K}^{-T}\mathbf{K}^{-1}=\begin{bmatrix}
+B_{11}&amp;B_{12}&amp;B_{13}\
+B_{21}&amp;B_{22}&amp;B_{23}\
+B_{31}&amp;B_{32}&amp;B_{33}
+\end{bmatrix}$$，由于 $\mathbf{B}$ 是对称矩阵，实际上只有 6 个独立元素。</p>
+<p>定义向量 $\mathbf{b}=[B_{11},B_{12},B_{22},B_{13},B_{23},B_{33}]^T$，对于单应性矩阵的列向量 $\mathbf{h_i}=(h_{i1},h_{i2},h_{i3})^T$，可以得到：
+$$
+\mathbf{h_i}^T\mathbf{B}\mathbf{h_j}=\begin{bmatrix}
+h_{i1}h_{j1}&amp;h_{i1}h_{j2}+h_{i2}h_{j1}&amp;h_{i2}h_{j2}&amp;h_{i1}h_{j3}+h_{i3}h_{j1}&amp;h_{i2}h_{j3}+h_{i3}h_{j2}&amp;h_{i3}h_{j3}
+\end{bmatrix}\mathbf{b}
+$$
+对于每一个单应性矩阵 $\mathbf{H}$，可以得到两个关于 $\mathbf{b}$ 的线性方程：
+$$
+\begin{cases}
+\mathbf{h_1}^T\mathbf{B}\mathbf{h_2} = 0\
+\mathbf{h_1}^T\mathbf{B}\mathbf{h_1}-\mathbf{h_2}^T\mathbf{B}\mathbf{h_2} = 0
+\end{cases}
+$$
+通过拍摄多幅棋盘格图像，得到多个单应性矩阵，从而得到多个关于 $\mathbf{b}$ 的线性方程，写成矩阵形式 $\mathbf{V}\mathbf{b}=\mathbf{0}$。使用最小二乘法求解该线性方程组，得到 $\mathbf{b}$。</p>
+<p>已知 $$\mathbf{B}=\mathbf{K}^{-T}\mathbf{K}^{-1}=\begin{bmatrix}
+B_{11}&amp;B_{12}&amp;B_{13}\
+B_{21}&amp;B_{22}&amp;B_{23}\
+B_{31}&amp;B_{32}&amp;B_{33}
+\end{bmatrix}$$，相机内参矩阵 $$\mathbf{K}=\begin{bmatrix}
+\alpha&amp; \gamma&amp;u_0\
+0&amp;\beta&amp;v_0\
+0&amp;0&amp;1
+\end{bmatrix}$$，则有：
+$$
+\mathbf{B}=\begin{bmatrix}
+\frac{1}{\alpha^2}&amp;-\frac{\gamma}{\alpha^2\beta}&amp;\frac{\gamma v_0 - \alpha^2u_0}{\alpha^2\beta}\
+-\frac{\gamma}{\alpha^2\beta}&amp;\frac{\gamma^2}{\alpha^2\beta^2}+\frac{1}{\beta^2}&amp;-\frac{\gamma(\gamma v_0 - \alpha^2u_0)}{\alpha^2\beta^2}-\frac{v_0}{\beta^2}\
+\frac{\gamma v_0 - \alpha^2u_0}{\alpha^2\beta}&amp;-\frac{\gamma(\gamma v_0 - \alpha^2u_0)}{\alpha^2\beta^2}-\frac{v_0}{\beta^2}&amp;\frac{(\gamma v_0 - \alpha^2u_0)^2}{\alpha^2\beta^2}+\frac{v_0^2}{\beta^2}+1
+\end{bmatrix}
+$$
+根据 $\mathbf{b}$ 中的元素，可以推导出相机内参：
+$$
+v_0=\frac{B_{12}B_{13}-B_{11}B_{23}}{B_{11}B_{22}-B_{12}^2}
+$$
+$$
+\lambda = B_{33}-\frac{B_{13}^2 + v_0(B_{12}B_{13}-B_{11}B_{23})}{B_{11}}
+$$
+$$
+\alpha=\sqrt{\frac{\lambda}{B_{11}}}
+$$
+$$
+\beta=\sqrt{\frac{\lambda B_{11}}{B_{11}B_{22}-B_{12}^2}}
+$$
+$$
+\gamma=-\frac{B_{12}\alpha^2\beta}{\lambda}
+$$
+$$
+u_0=\frac{\gamma v_0}{\beta}-\frac{B_{13}\alpha^2}{\lambda}
+$$</p>
+<h2>求解外参矩阵($\mathbf{R}$、$\mathbf{t}$)</h2>
+<h3>1. 求解旋转矩阵 $ R $ 的前两列</h3>
+<p>根据 $ H = K [r_1 \quad r_2 \quad t] $，可以得到：
+$$
+r_1 = K^{-1} h_1, \quad r_2 = K^{-1} h_2
+$$</p>
+<p>由于旋转矩阵 $ R $ 是正交矩阵，其列向量满足单位长度和正交性：
+$$
+|r_1| = 1, \quad |r_2| = 1, \quad r_1^T r_2 = 0
+$$</p>
+<p>因此，需要对 $ r_1 $ 和 $ r_2 $ 进行归一化：
+$$
+r_1 = \frac{K^{-1} h_1}{|K^{-1} h_1|}, \quad r_2 = \frac{K^{-1} h_2}{|K^{-1} h_2|}
+$$</p>
+<h3>2. 求解旋转矩阵 $ R $ 的第三列</h3>
+<p>旋转矩阵 $ R $ 的第三列 $ r_3 $ 可以通过前两列的叉积得到：
+$$
+r_3 = r_1 \times r_2
+$$</p>
+<p>因此，完整的旋转矩阵为：
+$$
+R = [r_1 \quad r_2 \quad r_3]
+$$</p>
+<h3>3. 求解平移向量 $ t $</h3>
+<p>根据 $ H = K [r_1 \quad r_2 \quad t] $，可以得到：
+$$
+t = K^{-1} h_3
+$$</p>
+<p>其中 $ h_3 $ 是单应性矩阵 $ H $ 的第三列。</p>
+<h3>4. 正交化旋转矩阵 $ R $</h3>
+<p>由于数值计算误差，得到的 $ R $ 可能不严格满足正交性。因此，需要对 $ R $ 进行正交化处理。常用的方法是通过 SVD 分解：</p>
+<ol>
+<li>对 $ R $ 进行 SVD 分解：
+$$
+R = U \Sigma V^T
+$$</li>
+<li>将奇异值矩阵 $ \Sigma $ 替换为单位矩阵 $ I $，得到正交化的旋转矩阵：
+$$
+R_{\text{orth}} = U I V^T = U V^T
+$$</li>
+</ol>
+<h2>求解畸变系数</h2>
+<h3>1. 径向畸变（Radial Distortion）</h3>
+<p>径向畸变是由于镜头形状的不完美导致的，通常表现为图像中心附近的点向外或向内偏移。径向畸变可以用多项式模型来描述，通常使用二阶或三阶多项式：</p>
+<p>$$
+x_{\text{distorted}} = x(1 + k_1 r^2 + k_2 r^4 + k_3 r^6)
+$$</p>
+<p>$$
+y_{\text{distorted}} = y(1 + k_1 r^2 + k_2 r^4 + k_3 r^6)
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$(x, y)$ 是理想的无畸变图像坐标。</li>
+<li>$(x_{\text{distorted}}, y_{\text{distorted}})$ 是畸变后的图像坐标。</li>
+<li>$r$ 是图像点到图像中心的距离，即 $r = \sqrt{x^2 + y^2}$。</li>
+<li>$k_1, k_2, k_3$ 是径向畸变系数。</li>
+</ul>
+<h3>2. 切向畸变（Tangential Distortion）</h3>
+<p>切向畸变是由于镜头制造和安装过程中的不完美导致的，通常表现为图像点沿着切向方向的偏移。切向畸变可以用以下模型来描述：</p>
+<p>$$
+x_{\text{distorted}} = x + [2p_1xy + p_2(r^2 + 2x^2)]
+$$</p>
+<p>$$
+y_{\text{distorted}} = y + [p_1(r^2 + 2y^2) + 2p_2xy]
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$p_1, p_2$ 是切向畸变系数。</li>
+</ul>
+<h3>3. 综合畸变模型</h3>
+<p>在实际应用中，径向畸变和切向畸变通常会同时存在，因此可以将两者结合起来，形成一个综合的畸变模型：</p>
+<p>$$
+x_{\text{distorted}} = x(1 + k_1 r^2 + k_2 r^4 + k_3 r^6) + 2p_1xy + p_2(r^2 + 2x^2)
+$$</p>
+<p>$$
+y_{\text{distorted}} = y(1 + k_1 r^2 + k_2 r^4 + k_3 r^6) + p_1(r^2 + 2y^2) + 2p_2xy
+$$</p>
+<h3>4. 畸变校正</h3>
+<p>在相机标定过程中，通过估计畸变系数 $k_1, k_2, k_3, p_1, p_2$，可以对图像进行畸变校正，从而得到更准确的图像坐标。张正友标定法忽略了切向畸变，只考虑径向畸变的前两项$k_1$和$k_2$。</p>
+<ul>
+<li><strong>公式回顾</strong>：世界坐标系到像素坐标系转换公式</li>
+</ul>
+<p>$$
+\begin{bmatrix}
+u\
+v\
+1
+\end{bmatrix}=\frac{1}{Z_c}\mathbf{K}\begin{bmatrix}
+\mathbf{r}_1&amp;\mathbf{r}_2&amp;\mathbf{t}
+\end{bmatrix}\begin{bmatrix}
+X_w\
+Y_w\
+0\
+1
+\end{bmatrix}=\lambda\mathbf{K}\begin{bmatrix}
+\mathbf{r}_1&amp;\mathbf{r}_2&amp;\mathbf{t}
+\end{bmatrix}\begin{bmatrix}
+X_w\
+Y_w\
+1
+\end{bmatrix}=\lambda\mathbf{H}\begin{bmatrix}
+X_w\
+Y_w\
+1
+\end{bmatrix}
+$$</p>
+<ul>
+<li><strong>坐标归一化</strong><ul>
+<li>将标定板角点的世界坐标通过外参转换到相机坐标系，投影到归一化平面，得到理想坐标 $(x,y,1)$</li>
+<li>通过内参矩阵将检测到的图像坐标$(u,v)$转换为归一化畸变坐标$(x,y,1)$</li>
+</ul>
+</li>
+</ul>
+<p>$$
+\begin{bmatrix}
+u\
+v\
+1
+\end{bmatrix}=K\begin{bmatrix}
+x\
+y\
+1
+\end{bmatrix}=K\lambda\begin{bmatrix}
+\mathbf{r}_1&amp;\mathbf{r}_2&amp;\mathbf{t}
+\end{bmatrix}\begin{bmatrix}
+X_w\
+Y_w\
+1
+\end{bmatrix}
+$$</p>
+<p>$$
+K^{-1}
+\begin{bmatrix}
+u\
+v\
+1
+\end{bmatrix}=\begin{bmatrix}
+x\
+y\
+1
+\end{bmatrix}=\lambda\begin{bmatrix}
+\mathbf{r}_1&amp;\mathbf{r}_2&amp;\mathbf{t}
+\end{bmatrix}\begin{bmatrix}
+X_w\
+Y_w\
+1
+\end{bmatrix}
+$$</p>
+<p>$$
+K^{-1} = \begin{pmatrix}
+\frac{1}{\alpha} &amp; 0 &amp; -\frac{u_0}{\alpha} \
+0 &amp; \frac{1}{\beta} &amp; -\frac{v_0}{\beta} \
+0 &amp; 0 &amp; 1
+\end{pmatrix}
+$$</p>
+<ul>
+<li><strong>带入模型求解</strong></li>
+</ul>
+<p>$$
+\begin{array}{l}
+\breve{x}=x+x\left[k_{1}\left(x^{2}+y^{2}\right)+k_{2}\left(x^{2}+y^{2}\right)^{2}\right] \
+\breve{y}=y+y\left[k_{1}\left(x^{2}+y^{2}\right)+k_{2}\left(x^{2}+y^{2}\right)^{2}\right]
+\end{array}
+$$</p>
+<p>$$
+\begin{array}{l}
+\breve{u}=u+\left(u-u_{0}\right)\left[k_{1}\left(x^{2}+y^{2}\right)+k_{2}\left(x^{2}+y^{2}\right)^{2}\right] \
+\breve{v}=v+\left(v-v_{0}\right)\left[k_{1}\left(x^{2}+y^{2}\right)+k_{2}\left(x^{2}+y^{2}\right)^{2}\right]
+\end{array}
+$$</p>
+<p>$$
+\left[\begin{array}{cc}
+\left(u-u_{0}\right)\left(x^{2}+y^{2}\right) &amp; \left(u-u_{0}\right)\left(x^{2}+y^{2}\right)^{2} \
+\left(v-v_{0}\right)\left(x^{2}+y^{2}\right) &amp; \left(v-v_{0}\right)\left(x^{2}+y^{2}\right)^{2}
+\end{array}\right]\left[\begin{array}{l}
+k_{1} \
+k_{2}
+\end{array}\right]=\left[\begin{array}{l}
+\breve{u}-u \
+\breve{v}-v
+\end{array}\right]
+$$</p>
+<p>$$
+\mathbf{D}k=\mathbf{d}
+$$</p>
+<p>$$
+\mathbf{k}=[k_1,k_2]^T=\left(\mathbf{D}^{T} \mathbf{D} \right)^{-1} \mathbf{D}^{T} \mathbf{d}
+$$</p>
+<h2>非线性优化</h2>
+<p>通过最大似然估计（Maximum Likelihood Estimation, MLE）最小化<strong>重投影误差</strong>，优化相机参数（内参、外参、畸变系数）。目标函数定义为：
+$$
+\min_{K, R_i, t_i, k_1, k_2} \sum_{i=1}^{N} \sum_{j=1}^{M} \left| p_{ij} - \hat{p}(K, R_i, t_i, k_1, k_2, P_j) \right|^2
+$$
+其中：</p>
+<ul>
+<li>$ N $: 图像数量（不同视角的标定板图像）。</li>
+<li>$ M $: 每幅图像中提取的角点数量。</li>
+<li>$ p_{ij} $: 第 $ i $ 幅图像中第 $ j $ 个角点的<strong>观测像素坐标</strong>。</li>
+<li>$ \hat{p}(·) $: 根据当前参数投影计算出的<strong>理论像素坐标</strong>。</li>
+<li>$ K $: 内参矩阵。</li>
+<li>$ R_i, t_i $: 第 $ i $ 幅图像对应的外参（旋转矩阵和平移向量）。</li>
+<li>$ k_1, k_2 $: 径向畸变系数。</li>
+<li>$ P_j $: 标定板上第 $ j $ 个角点的<strong>3D世界坐标</strong>（已知，通常设为 $ (X_w, Y_w, 0) $）。</li>
+</ul>
+<h3><strong>优化步骤</strong></h3>
+<ol>
+<li><p><strong>初始化参数</strong><br />
+使用线性解法（单应性矩阵分解）得到的 $ K $, $ R_i $, $ t_i $ 作为初始值，畸变系数初始化为 $ k_1 = 0 $, $ k_2 = 0 $。</p>
+</li>
+<li><p><strong>构造残差方程</strong><br />
+对每个角点 $ (i,j) $，计算理论投影坐标 $ \hat{p} $：
+$$
+\hat{p} = \text{Project}(K, R_i, t_i, k_1, k_2, P_j)
+$$
+投影过程包含以下步骤：</p>
+<ul>
+<li><strong>坐标变换</strong>：世界坐标系 → 相机坐标系<br />
+$$
+\begin{bmatrix}
+X_c \ Y_c \ Z_c
+\end{bmatrix} = R_i \begin{bmatrix}
+X_w \ Y_w \ 0
+\end{bmatrix} + t_i
+$$</li>
+<li><strong>归一化坐标</strong>：<br />
+$$
+x_n = \frac{X_c}{Z_c}, \quad y_n = \frac{Y_c}{Z_c}
+$$</li>
+<li><strong>畸变校正</strong>（径向畸变模型）：<br />
+$$
+\begin{cases}
+x_d = x_n (1 + k_1 r^2 + k_2 r^4) \
+y_d = y_n (1 + k_1 r^2 + k_2 r^4)
+\end{cases}, \quad r^2 = x_n^2 + y_n^2
+$$</li>
+<li><strong>像素坐标投影</strong>：<br />
+$$
+\hat{p} = \begin{bmatrix}
+f_x x_d + \gamma y_d + c_x \
+f_y y_d + c_y
+\end{bmatrix}
+$$</li>
+</ul>
+</li>
+<li><p><strong>最小化残差</strong><br />
+使用 <strong>Levenberg-Marquardt算法</strong>（一种阻尼最小二乘法）迭代优化参数，直至收敛。</p>
+<ul>
+<li><strong>雅可比矩阵</strong>：计算残差对参数的偏导数（需显式推导或数值差分）。</li>
+<li><strong>参数更新</strong>：<br />
+$$
+\Delta \theta = -(J^T J + \lambda I)^{-1} J^T r
+$$
+其中 $ J $ 为雅可比矩阵，$ r $ 为残差向量，$ \lambda $ 为阻尼因子。</li>
+</ul>
+</li>
+</ol>
+<h2>总结</h2>
+<ol>
+<li><p>所有求解过程都可以消掉$ \lambda $ 。</p>
+</li>
+<li><p>求解过程多次使用SVD分解计算方程($ Ax=b $ 、$Ax = 0 $ )的最小二乘解。</p>
+</li>
+<li><p>畸变校正可以在图像坐标系也可以在像素坐标系下完成</p>
+<ul>
+<li>$ K^{-1}(u,v,1)^T\Rightarrow (x,y,1)^T\Leftarrow\frac{1}{Z_c}[r_1,r_2,t] (X_w,Y_w,1)^T $</li>
+<li>$ (u,v,1)^T\Leftarrow K(x,y,1)^T\Leftarrow  K\frac{1}{Z_c}[r_1,r_2,t] (X_w,Y_w,1)^T $</li>
+</ul>
+</li>
+<li><p>非线性优化使用Levenberg-Marquardt算法。</p>
+</li>
+</ol>
+</div>
+  <nav class="post-nav"><a href="/blog/2024/11/15/关于椭圆的研究.html">← 关于椭圆的研究</a>
+<a href="/blog/2025/03/07/读取halcon中DXF文件创建模板.html">读取halcon中DXF文件创建模板 →</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

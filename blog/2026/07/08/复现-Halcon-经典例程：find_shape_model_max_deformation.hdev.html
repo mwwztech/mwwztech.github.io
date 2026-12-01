@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>复现 Halcon 经典例程：find_shape_model_max_deformation.hdev - MWWZTech 开发笔记</title>
+<meta name="description" content="例程说明 find shape model max deformation.hdev 通过对比实验，直观展示了是否允许变形（ max deformation ）对搜索轻微变形物体的影响。该例程使用 MVTec Logo 作为模板，在一系列不…">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2026/07/08/%E5%A4%8D%E7%8E%B0-Halcon-%E7%BB%8F%E5%85%B8%E4%BE%8B%E7%A8%8B%EF%BC%9Afind_shape_model_max_deformation.hdev.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="复现 Halcon 经典例程：find_shape_model_max_deformation.hdev - MWWZTech 开发笔记">
+<meta property="og:description" content="例程说明 find shape model max deformation.hdev 通过对比实验，直观展示了是否允许变形（ max deformation ）对搜索轻微变形物体的影响。该例程使用 MVTec Logo 作为模板，在一系列不…">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2026/07/08/%E5%A4%8D%E7%8E%B0-Halcon-%E7%BB%8F%E5%85%B8%E4%BE%8B%E7%A8%8B%EF%BC%9Afind_shape_model_max_deformation.hdev.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2026-07-08 · shape match · mwwz</p>
+  <h1>复现 Halcon 经典例程：find_shape_model_max_deformation.hdev</h1>
+  <div class="post-content"><h2>例程说明</h2>
+<p><code>find_shape_model_max_deformation.hdev</code> 通过对比实验，直观展示了是否允许变形（<strong>max_deformation</strong>）对搜索轻微变形物体的影响。该例程使用 MVTec Logo 作为模板，在一系列不同程度变形的测试图像中进行搜索，并统计两种模式下的匹配成功率、定位精度和运行时间。</p>
+<p>两种模式的参数配置如下：</p>
+<ul>
+<li><strong>不允许变形</strong>：<code>SubPixel := 'least_squares_high'</code></li>
+<li><strong>允许变形</strong>：<code>SubPixel := ['least_squares_high', 'max_deformation 10']</code></li>
+</ul>
+<p>核心函数 <code>create_mvtec_logo_broadened</code> 负责从原始图像（<code>pen-01</code>）中提取 MVTec Logo 的高精度亚像素边缘，将其缩放、居中并绘制到一张全新的彩色图像上，最后根据输入参数对 Logo 进行加粗或变细处理。</p>
+<p><img src="/images/deform_mvtec_logo_0.png" alt="halcon-example" title="halcon-example" /></p>
+<h2>改进要点</h2>
+<p>关于 Halcon 中 <strong>max_deformation</strong> 的实现原理，可以参考我之前的博客：<a href="https://mp.weixin.qq.com/s/fFDyVdf2u4yZul078oOScw">局部可变形模板匹配算法的初步实现</a>。本文重点说明改进方向与要点：</p>
+<ul>
+<li>搜索模板点对应的图像边缘点时，搜索距离应适当增加（与变形量相关）。</li>
+<li>最小二乘法获得的 <code>dx</code>、<code>dy</code>、<code>dθ</code> 变化幅度会增大，需增加容错处理。</li>
+<li>由于变形量较大，最小二乘法需要多次迭代才能收敛。</li>
+<li>使用普通（未加权）最小二乘法，避免结果偏向目标的一侧。</li>
+</ul>
+<p>经改进，当<code>最大变形</code>设为10，<code>亚像素</code>设为 <code>LS_High</code>，测试效果与 Halcon 基本一致。</p>
+<p><img src="/images/deform_mvtec_logo_0_0.png" alt="mwwz-0.0.png" title="mwwz-0.0.png" /></p>
+<p><img src="/images/deform_mvtec_logo_0_3.png" alt="mwwz-0.3.png" title="mwwz-0.3.png" /></p>
+<p><img src="/images/deform_mvtec_logo_1_1.png" alt="mwwz-1.1.png" title="mwwz-1.1.png" /></p>
+<p><img src="/images/deform_mvtec_logo_5_5.png" alt="mwwz-5.5.png" title="mwwz-5.5.png" /></p>
+<p><img src="/images/deform_mvtec_logo_7_7.png" alt="mwwz-7.7.png" title="mwwz-7.7.png" /></p>
+<p><img src="/images/deform_mvtec_logo_8_8.png" alt="mwwz-8.8.png" title="mwwz-8.8.png" /></p>
+<p><img src="/images/deform_mvtec_logo_9_9.png" alt="mwwz-9.9.png" title="mwwz-9.9.png" /></p>
+<h2>立即下载</h2>
+<p><strong><a href="https://www.mwwztech.com/">下载地址</a></strong></p>
+</div>
+  <nav class="post-nav"><a href="/blog/2026/06/18/关于mwwz视觉库内存泄漏、卡死闪退问题的说明.html">← 关于mwwz视觉库内存泄漏、卡死闪退问题的说明</a>
+<a href="/blog/2026/08/11/HALCON-Local-Deformable-Matching-实现(一).html">HALCON Local Deformable Matching 实现(一) →</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

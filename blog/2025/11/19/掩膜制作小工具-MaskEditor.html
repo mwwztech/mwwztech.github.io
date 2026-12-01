@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>掩膜制作小工具 MaskEditor - MWWZTech 开发笔记</title>
+<meta name="description" content="自己用Qt开发了一个掩膜制作小工具，便于后续在 TemplateMatchQt.exe 中进行模板创建。 基本操作： - 打开图像后，可使用以下方式交互： - 【鼠标滚轮】：缩放图像 - 【左键拖拽】： - 在移动模式下（小手图标），平移图…">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2025/11/19/%E6%8E%A9%E8%86%9C%E5%88%B6%E4%BD%9C%E5%B0%8F%E5%B7%A5%E5%85%B7-MaskEditor.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="掩膜制作小工具 MaskEditor - MWWZTech 开发笔记">
+<meta property="og:description" content="自己用Qt开发了一个掩膜制作小工具，便于后续在 TemplateMatchQt.exe 中进行模板创建。 基本操作： - 打开图像后，可使用以下方式交互： - 【鼠标滚轮】：缩放图像 - 【左键拖拽】： - 在移动模式下（小手图标），平移图…">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2025/11/19/%E6%8E%A9%E8%86%9C%E5%88%B6%E4%BD%9C%E5%B0%8F%E5%B7%A5%E5%85%B7-MaskEditor.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2025-11-19 · Mask Generation · mwwz</p>
+  <h1>掩膜制作小工具 MaskEditor</h1>
+  <div class="post-content"><p>自己用Qt开发了一个掩膜制作小工具，便于后续在 TemplateMatchQt.exe 中进行模板创建。</p>
+<p><strong>基本操作：</strong></p>
+<ul>
+<li>打开图像后，可使用以下方式交互：<ul>
+<li>【鼠标滚轮】：缩放图像</li>
+<li>【左键拖拽】：<ul>
+<li>在移动模式下（小手图标），平移图像</li>
+<li>在涂鸦模式下（十字图标），绘制掩膜区域</li>
+</ul>
+</li>
+<li>【右键单击】：切换移动/涂鸦模式</li>
+</ul>
+</li>
+</ul>
+<p><strong>绘制设置：</strong></p>
+<ul>
+<li>支持调节画笔大小与透明度</li>
+<li>提供撤销上一步与重置全部绘制的功能</li>
+</ul>
+<p><strong>保存输出：</strong></p>
+<ul>
+<li>掩膜将保存为黑白图像，与原始图像位于同一目录</li>
+<li>文件名自动添加&quot;_mask&quot;后缀（如：image_mask.png）</li>
+<li>TemplateMatchQt.exe 将自动加载该掩膜图像以创建模板</li>
+</ul>
+<p><img src="/images/mask_0.png" alt="示例图片" title="create_mask" />
+<img src="/images/mask_1.png" alt="示例图片" title="save_mask" />
+<img src="/images/mask_2.png" alt="示例图片" title="create_model_with_mask" /></p>
+<p><a href="https://pan.baidu.com/s/1FP6wA8KOwCYJhKI1cc93xg?pwd=aabb"><strong>下载地址</strong></a></p>
+</div>
+  <nav class="post-nav"><a href="/blog/2025/11/15/局部可变形模板匹配算法的初步实现.html">← 局部可变形模板匹配算法的初步实现</a>
+<a href="/blog/2025/11/24/MaskEditor-v2.0.html">MaskEditor v2.0 →</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

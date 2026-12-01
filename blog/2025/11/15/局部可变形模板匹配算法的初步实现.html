@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>局部可变形模板匹配算法的初步实现 - MWWZTech 开发笔记</title>
+<meta name="description" content="让我们首先理解halcon中关于2D可变形模板匹配的三个关键算子的区别： create local deformable model 、 create planar uncalib deformable model 、 create pla…">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2025/11/15/%E5%B1%80%E9%83%A8%E5%8F%AF%E5%8F%98%E5%BD%A2%E6%A8%A1%E6%9D%BF%E5%8C%B9%E9%85%8D%E7%AE%97%E6%B3%95%E7%9A%84%E5%88%9D%E6%AD%A5%E5%AE%9E%E7%8E%B0.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="局部可变形模板匹配算法的初步实现 - MWWZTech 开发笔记">
+<meta property="og:description" content="让我们首先理解halcon中关于2D可变形模板匹配的三个关键算子的区别： create local deformable model 、 create planar uncalib deformable model 、 create pla…">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2025/11/15/%E5%B1%80%E9%83%A8%E5%8F%AF%E5%8F%98%E5%BD%A2%E6%A8%A1%E6%9D%BF%E5%8C%B9%E9%85%8D%E7%AE%97%E6%B3%95%E7%9A%84%E5%88%9D%E6%AD%A5%E5%AE%9E%E7%8E%B0.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2025-11-15 · local deformable · mwwz</p>
+  <h1>局部可变形模板匹配算法的初步实现</h1>
+  <div class="post-content"><p>让我们首先理解halcon中关于2D可变形模板匹配的三个关键算子的区别：<strong><code>create_local_deformable_model</code></strong>、<strong><code>create_planar_uncalib_deformable_model</code></strong>、<strong><code>create_planar_calib_deformable_model</code></strong>。借助Gemini的分析，回答如下：</p>
+<hr />
+<p>这是一个关于HALCON中三种不同“可变形”匹配算子的经典问题。它们的核心区别在于<strong>处理变形的类型</strong>和<strong>是否使用相机标定</strong>。</p>
+<p>简单来说：</p>
+<ol>
+<li><strong><code>create_local_deformable_model</code></strong>：用于物体<strong>本身会发生局部形变</strong>的情况（非刚性物体）。</li>
+<li><strong><code>create_planar_uncalib_deformable_model</code></strong>：用于<strong>平面刚性物体</strong>，但由于<strong>视角变化</strong>（透视）而看起来变形。它在2D像素坐标系下工作，<strong>不需要</strong>相机标定。</li>
+<li><strong><code>create_planar_calib_deformable_model</code></strong>：与上一个类似，用于<strong>平面刚性物体</strong>的<strong>视角变化</strong>。但它在3D世界坐标系下工作，<strong>必须</strong>有相机标定，用于高精度位姿测量。</li>
+</ol>
+<hr />
+<h3>详细对比</h3>
+<p>为了方便理解，我们将它们分为两大类：<strong>局部变形</strong> vs <strong>平面（透视）变形</strong>。</p>
+<h4>1. 局部可变形 vs 平面可变形</h4>
+<ul>
+<li><p><strong><code>create_local_deformable_model</code> (局部可变形)</strong></p>
+<ul>
+<li><strong>处理什么变形？</strong>：处理<strong>非刚性</strong>变形。这意味着物体本身在物理上发生了拉伸、弯曲或扭曲。</li>
+<li><strong>典型例子</strong>：<ul>
+<li>印在T恤、布料上的Logo（布料会褶皱）。</li>
+<li>印在塑料包装袋上的文字（包装袋不平整）。</li>
+<li>检查皮革、木材等天然材料上的纹理。</li>
+<li>不平整的铸件上的标记。</li>
+</ul>
+</li>
+<li><strong>如何工作？</strong>：它将模型分为多个小部分，允许这些部分在一定范围内（局部）相对移动。</li>
+<li><strong>结果</strong>：它返回物体在图像中的2D位置、角度以及一个描述局部变形的“变形场”。<strong>它不提供3D位姿</strong>。</li>
+</ul>
+</li>
+<li><p><strong><code>create_planar_..._deformable_model</code> (平面可变形，包括标定和非标定)</strong></p>
+<ul>
+<li><strong>处理什么变形？</strong>：处理<strong>刚性</strong>物体的<strong>透视变形</strong>。物体本身是平的、硬的（如PCB板、纸张），但由于相机不是垂直拍摄它，导致它在图像中看起来被拉伸或倾斜（例如，一个矩形变成了梯形）。</li>
+<li><strong>典型例子</strong>：<ul>
+<li>从不同角度拍摄桌面上的名片。</li>
+<li>在倾斜的传送带上定位PCB板。</li>
+<li>机器人引导中，从斜上方抓取一个平坦的工件。</li>
+</ul>
+</li>
+<li><strong>如何工作？</strong>：它通过一个2D投影变换（单应性矩阵 Homography）来描述这种变形。</li>
+</ul>
+</li>
+</ul>
+<h4>2. 两种平面模型的区别：<code>uncalib</code> vs <code>calib</code></h4>
+<p>这是<code>planar_...</code>系列的核心区别，关键在于你<strong>是否标定了相机</strong>，以及你<strong>需要什么结果</strong>。</p>
+<ul>
+<li><p><strong><code>create_planar_uncalib_deformable_model</code> (平面非标定)</strong></p>
+<ul>
+<li><strong>标定？</strong>：<strong>否 (Uncalibrated)</strong>。你不需要提供相机参数。</li>
+<li><strong>工作坐标系</strong>：<strong>2D 图像（像素）坐标系</strong>。</li>
+<li><strong>结果</strong>：它返回一个<strong>2D单应性矩阵 (Homography)</strong>。这个矩阵描述了模板（像素）是如何变换到当前图像（像素）的。</li>
+<li><strong>何时使用？</strong>：当你只需要在2D图像上<strong>对齐</strong>或<strong>定位</strong>物体时。例如，你只想知道物体在图像中的像素位置，或者你想在倾斜的物体上进行2D的OCR或测量（你需要先用这个矩阵“校正”图像）。</li>
+</ul>
+</li>
+<li><p><strong><code>create_planar_calib_deformable_model</code> (平面标定)</strong></p>
+<ul>
+<li><strong>标定？</strong>：<strong>是 (Calibrated)</strong>。在创建模型时，你<strong>必须</strong>提供相机参数（通过<code>set_calib_data_cam_param</code>）和模型在世界坐标系中的位姿（通过<code>set_calib_data_observ_pose</code>）。</li>
+<li><strong>工作坐标系</strong>：<strong>3D 世界坐标系</strong>。</li>
+<li><strong>结果</strong>：它直接返回物体在<strong>3D世界坐标系中的位姿 (Pose)</strong>。</li>
+<li><strong>何时使用？</strong>：当你需要进行<strong>高精度的机器人引导</strong>或<strong>3D测量</strong>时。例如，你需要告诉机械手在现实世界中（X, Y, Z毫米）的哪个位置去抓取这个倾斜的平面物体。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<p>本篇文章主要讨论<strong>局部可变形</strong>模板匹配，从上面的回答中我们注意到以下文字：</p>
+<blockquote>
+<p><strong>如何工作？</strong>：它将模型分为多个小部分，允许这些部分在一定范围内（局部）相对移动。</p>
+</blockquote>
+<p>根据这一思路，我将模板图像划分为多个区块，将位于同一区块内的特征点归为一组。在匹配过程中，对每个区块独立进行匹配，并允许其在限定范围内自由移动。最终，将所有区块的匹配结果进行加权融合，从而得出综合匹配分数。</p>
+<p>针对模板划分，我采用最基础的网格划分方法：根据模板图像的实际尺寸，将其均匀划分为2x2、3x3、4x4、5x5、6x6或更多等不同密度的网格。</p>
+<p><img src="/images/deform_0.png" alt="示例图片" title="3x3" />
+<img src="/images/deform_2.png" alt="示例图片" title="3x3" />
+<img src="/images/deform_4.png" alt="示例图片" title="4x4" /></p>
+<p>针对匹配过程，我对每个网格内的特征点独立进行匹配，允许每个网格在限定范围内自由移动。记录每个网格的匹配分数和权重后，将所有网格的分数按权重进行融合，最终得到综合匹配分数。</p>
+<p>下面是局部可变形模板匹配的实际例子，能看到即使图片局部存在较大位移，依然能得到很高的匹配分数。</p>
+<p><img src="/images/deform_6.png" alt="示例图片" title="deform_8" />
+<img src="/images/deform_7.png" alt="示例图片" title="deform_8" />
+<img src="/images/deform_8.png" alt="示例图片" title="deform_8" />
+<img src="/images/deform_9.png" alt="示例图片" title="deform_8" />
+<img src="/images/deform_10.png" alt="示例图片" title="deform_8" />
+<img src="/images/deform_11.png" alt="示例图片" title="deform_8" /></p>
+</div>
+  <nav class="post-nav"><a href="/blog/2025/08/25/模板匹配APP发布.html">← 模板匹配APP发布</a>
+<a href="/blog/2025/11/19/掩膜制作小工具-MaskEditor.html">掩膜制作小工具 MaskEditor →</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

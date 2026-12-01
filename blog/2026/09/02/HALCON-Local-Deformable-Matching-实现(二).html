@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HALCON Local Deformable Matching 实现(二) - MWWZTech 开发笔记</title>
+<meta name="description" content="经过一段时间的编码与调试，我终于完成了 find local deformable model（局部可变形模板匹配） 的第一个可用版本。开发过程中遇到了不少问题，好在有AI的帮助，大部分问题都顺利解决了。下面主要总结一下开发过程中遇到的几个…">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2026/09/02/HALCON-Local-Deformable-Matching-%E5%AE%9E%E7%8E%B0%28%E4%BA%8C%29.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="HALCON Local Deformable Matching 实现(二) - MWWZTech 开发笔记">
+<meta property="og:description" content="经过一段时间的编码与调试，我终于完成了 find local deformable model（局部可变形模板匹配） 的第一个可用版本。开发过程中遇到了不少问题，好在有AI的帮助，大部分问题都顺利解决了。下面主要总结一下开发过程中遇到的几个…">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2026/09/02/HALCON-Local-Deformable-Matching-%E5%AE%9E%E7%8E%B0%28%E4%BA%8C%29.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2026-09-02 · shape match · mwwz</p>
+  <h1>HALCON Local Deformable Matching 实现(二)</h1>
+  <div class="post-content"><p>经过一段时间的编码与调试，我终于完成了<code>find_local_deformable_model（局部可变形模板匹配）</code>的第一个可用版本。开发过程中遇到了不少问题，好在有AI的帮助，大部分问题都顺利解决了。下面主要总结一下开发过程中遇到的几个核心问题，以及目前采用的解决方案。</p>
+<h2>关于“形变场”的选择</h2>
+<p>在生成稠密形变场时，我先后尝试了多种经典方法，包括<code>B样条自由变形（FFD）</code>、<code>薄板样条插值(TPS)</code>，以及通过<code>求解拉普拉斯方程实现的调和插值（Harmonic Interpolation）</code>。</p>
+<p>经过对比，<code>调和插值</code>的整体效果最好。不过，目前的生成结果与Halcon官方例程中展示的形变场相比，在形态上仍有明显差异。</p>
+<p>这部分我会继续探索，尝试缩小与 Halcon 官方实现之间的差异。</p>
+<h2>局部可变形匹配中最棘手的问题：歧义性</h2>
+<p>局部可变形匹配的基本思路是：先把模板上的特征点划分成多个小块(patch)，每个patch相当于稀疏形变场中的一个控制点。然后对每个patch单独做匹配，算出它在目标图像中的位移(u,v)。</p>
+<p>但问题在于，当图像中存在重复纹理或严重扭曲时，匹配得分图中常常会出现多个局部极值点，导致匹配结果不确定——这就是我所说的“歧义性”。我认为这是局部可变形匹配中最难处理的问题。</p>
+<p>为了抑制歧义性，我采用了以下策略：</p>
+<h3>1. <strong>位移逐层传递</strong></h3>
+<p>从金字塔的高层（低分辨率）开始匹配，将得到的位移结果逐层传递给下一层，作为初始估计，从而减少低层匹配时的搜索范围。</p>
+<h3>2. <strong>次优峰值抑制</strong></h3>
+<p>该方法源于 David Lowe 的 SIFT 算法，通过比较匹配得分最高与次高两个峰值。若差距过小，表明匹配存在歧义，该结果将被舍弃。</p>
+<h3>3. <strong>周围控制点约束</strong></h3>
+<p>检查每个控制点的位移是否和它周围控制点的位移明显不同。差异过大的点会被剔除，以保证整体形变的平滑性。</p>
+<h3>4. <strong>雅可比行列式滤波</strong></h3>
+<p>计算形变的雅可比行列式，如果出现负值（表示局部翻转）或接近零（表示过度压缩），则判断该区域形变不合理，予以剔除。</p>
+<h3>5. <strong>局部梯度/应变能滤波</strong></h3>
+<p>计算位移场的局部梯度幅值（可以理解为应变能），找出那些形变程度和整体统计规律差异很大的“刺头”区域，并将其移除。</p>
+<h2>效果展示与使用说明</h2>
+<p>新的测试程序已发布（版本日期：2026.09.02），在程序的<code>缩放方式</code>下拉框中选择<code>局部可变形</code>，即可调用<code>find_local_deformable_model</code>。该模式支持设置缩放比例，推荐范围是(1.0,1.0)或(0.9,1.1)。</p>
+<p>目前仅在Halcon官方例程中的cocoa和gasket图片集上进行了测试，匹配效果仍有不尽人意之处。由于本次代码大部分由AI辅助完成，不仅耗时较长，还可能存在一些bug，我会持续进行打磨和优化。欢迎感兴趣的朋友下载测试，并提出宝贵意见！</p>
+<p>下载地址：mwwztech.com</p>
+<p><img src="/images/local_deform_12.png" alt="cocoa_packages_08.png" title="cocoa_packages_08.png" />
+<img src="/images/local_deform_13.png" alt="cocoa_packages_12.png" title="cocoa_packages_12.png" />
+<img src="/images/local_deform_14.png" alt="gasket_05.png" title="gasket_05.png" />
+<img src="/images/local_deform_15.png" alt="gasket_04.png" title="gasket_04.png" /></p>
+</div>
+  <nav class="post-nav"><a href="/blog/2026/08/11/HALCON-Local-Deformable-Matching-实现(一).html">← HALCON Local Deformable Matching 实现(一)</a>
+<a href="/blog/2026/10/15/HALCON-Perspective-Deformable-Matching-实现.html">HALCON Perspective Deformable Matching 实现 →</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何检测两幅图像的微小差异？ - MWWZTech 开发笔记</title>
+<meta name="description" content="在机器视觉（如 AOI 自动光学检测、印刷包装检测）中，对比两幅图像的微小差异是核心任务。通常，完整的检测链路包含三个核心阶段： 严格对齐 $\rightarrow$ 差异提取 $\rightarrow$ 综合决策 。 📌 核心前提：图像必…">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2026/05/26/%E5%A6%82%E4%BD%95%E6%A3%80%E6%B5%8B%E4%B8%A4%E5%B9%85%E5%9B%BE%E5%83%8F%E7%9A%84%E5%BE%AE%E5%B0%8F%E5%B7%AE%E5%BC%82%EF%BC%9F.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="如何检测两幅图像的微小差异？ - MWWZTech 开发笔记">
+<meta property="og:description" content="在机器视觉（如 AOI 自动光学检测、印刷包装检测）中，对比两幅图像的微小差异是核心任务。通常，完整的检测链路包含三个核心阶段： 严格对齐 $\rightarrow$ 差异提取 $\rightarrow$ 综合决策 。 📌 核心前提：图像必…">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2026/05/26/%E5%A6%82%E4%BD%95%E6%A3%80%E6%B5%8B%E4%B8%A4%E5%B9%85%E5%9B%BE%E5%83%8F%E7%9A%84%E5%BE%AE%E5%B0%8F%E5%B7%AE%E5%BC%82%EF%BC%9F.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2026-05-26 · variation model · mwwz</p>
+  <h1>如何检测两幅图像的微小差异？</h1>
+  <div class="post-content"><p>在机器视觉（如 AOI 自动光学检测、印刷包装检测）中，对比两幅图像的微小差异是核心任务。通常，完整的检测链路包含三个核心阶段：<strong>严格对齐 $\rightarrow$ 差异提取 $\rightarrow$ 综合决策</strong>。</p>
+<blockquote>
+<p>📌 <strong>核心前提：图像必须严格对齐</strong>
+任何对比算法的前提都是空间位置的统一。通常需要使用 <strong>模板匹配（Template Matching）</strong> 等几何定位算子，计算出目标物体的仿射变换矩阵（Affine Transformation），将其校正到与标准模板完全一致的像素坐标系下（通常需要达到亚像素级精度）。</p>
+</blockquote>
+<hr />
+<h2>一、 差异提取的两大核心方法</h2>
+<p>根据缺陷特征的不同，我们通常将检测方法分为“像素级（看表面）”和“几何级（看外形）”两大类。</p>
+<h3>1. 基于灰度值差异（像素级对比）</h3>
+<ul>
+<li><p><strong>适用场景</strong>：检测区域型、表面缺陷。如脏污、划痕、缺料、印刷残缺、崩边等。</p>
+</li>
+<li><p><strong>实现逻辑</strong>：</p>
+<ol>
+<li><strong>绝对差计算</strong>：对两张已严格对齐的图像，逐像素计算灰度的绝对差，得到一张差异图（Diff Map）。</li>
+</ol>
+<p>$$
+\left| I_1(x,y) - I_2(x,y) \right|
+$$</p>
+<ol start="2">
+<li><strong>噪声剔除</strong>：由于相机噪声或微小对齐误差，边缘通常会有伪报错。一般需先进行<strong>高斯滤波</strong>降噪，再通过<strong>形态学闭运算</strong>（Morphology Close）连接断开的缺陷。</li>
+<li><strong>阈值分割</strong>：设定灰度阈值 $T$，提取差异值超过该阈值的像素连通域（Connected Components），即为潜在缺陷。</li>
+</ol>
+</li>
+</ul>
+<p><img src="/images/gray_diff2.png" alt="基于OpenCV的像素差分示例" title="像素级差分检测" /></p>
+<p><img src="/images/gray_diff.png" alt="基于OpenCV的像素差分示例" title="像素级差分检测" /></p>
+<hr />
+<h3>2. 基于轮廓间距离（几何对比）</h3>
+<ul>
+<li><strong>适用场景</strong>：检测形状偏差、边缘毛刺、尺寸超差、轮廓变形等（关注“对不对齐”，而非“脏不脏”）。</li>
+<li><strong>实现逻辑</strong>：<ol>
+<li><strong>轮廓提取</strong>：使用 Canny、Subpixel Edge（亚像素边缘提取）等算子，分别提取模板图像和待测图像的目标轮廓。</li>
+<li><strong>距离度量</strong>：计算参考轮廓与待测轮廓之间的空间几何距离。<ul>
+<li><strong>Hausdorff 距离</strong>：用于评估两条轮廓的最大绝对偏差。</li>
+<li><strong>法线搜索/倒角距离（Chamfer Distance）</strong>：沿参考轮廓的法线方向测量实际轮廓的偏移量，得到一条连续的距离分布曲线。</li>
+</ul>
+</li>
+<li><strong>偏差判定</strong>：当局部某段轮廓的偏差距离超出了预设的公差范围（Tol），则判定为形状异常。</li>
+</ol>
+</li>
+</ul>
+<p><img src="/images/shape_diff2.png" alt="轮廓边缘对比与形变分析" title="几何轮廓偏差检测" /></p>
+<p><img src="/images/shape_diff.png" alt="轮廓边缘对比与形变分析" title="几何轮廓偏差检测" /></p>
+<hr />
+<h2>二、 业务决策：二次评分与差异反馈机制</h2>
+<p>获取到上述差异（像素块或距离曲线）后，如何将其转化为产线最终的 <code>OK/NG</code>（合格/不合格）结论？这就是<strong>差异反馈与评分机制</strong>。</p>
+<h3>实现逻辑</h3>
+<p>我们不能简单地因为“有一个像素不同”就报废产品。通常会将提取到的差异特征作为“扣分项”，反作用于定位算子的原始得分（如模板匹配的得分）：</p>
+<p>$$\text{最终得分} = \text{定位基础分} - \sum (\text{权重} \times \text{缺陷特征})$$</p>
+<ul>
+<li><strong>多维度扣分项</strong>：<ul>
+<li><strong>面积项</strong>：缺陷像素的总面积占目标区域的比例。</li>
+<li><strong>严重度项</strong>：缺陷区域的最大灰度差值值，或轮廓的最大偏差距离。</li>
+<li><strong>位置项</strong>：根据区域重要度分配权重（例如：手机屏幕中心 B 级的权重远高于边缘非外观区）。</li>
+</ul>
+</li>
+<li><strong>结果输出</strong>：预设满分为 100 分，扣减后得到最终的连续综合质量得分。</li>
+</ul>
+<h3>为什么需要二次评分？</h3>
+<blockquote>
+<p>这种机制的本质是将“二元对错判断”转变为“连续的量化分数”。</p>
+<ol>
+<li><strong>支持动态调优</strong>：产线可以根据不同的质量等级（如 A 级品、B 级品）动态调整放行阈值，而不需要重写算法。</li>
+<li><strong>数据趋势分析</strong>：通过监控得分的缓慢下降趋势，可以提前预警刀具磨损、相机中轴偏移或光源老化，实现智能预测性维护。</li>
+</ol>
+</blockquote>
+</div>
+  <nav class="post-nav"><a href="/blog/2026/04/09/最近的一些软件更新.html">← 最近的一些软件更新</a>
+<a href="/blog/2026/06/04/mwwz与halcon在精度上的对比.html">mwwz与halcon在精度上的对比 →</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>

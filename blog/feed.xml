@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>MWWZTech 开发笔记</title>
+  <link>https://www.mwwztech.com/blog/</link>
+  <description>机器视觉、形状模板匹配、2D 测量与工程实践。</description>
+  <language>zh-cn</language>
+<item>
+  <title>HALCON Perspective Deformable Matching 实现</title>
+  <link>https://www.mwwztech.com/blog/2026/10/15/HALCON-Perspective-Deformable-Matching-%E5%AE%9E%E7%8E%B0.html</link>
+  <guid>https://www.mwwztech.com/blog/2026/10/15/HALCON-Perspective-Deformable-Matching-%E5%AE%9E%E7%8E%B0.html</guid>
+  <pubDate>Thu, 15 Oct 2026 08:00:00 +0800</pubDate>
+  <description>继实现 find local deformable model 之后，我们继续实现 find planar uncalib deformable model （平面可变形模板匹配）。 这个算子的实现相对简单。与局部匹配需要将特征点划分为多个…</description>
+</item><item>
+  <title>HALCON Local Deformable Matching 实现(二)</title>
+  <link>https://www.mwwztech.com/blog/2026/09/02/HALCON-Local-Deformable-Matching-%E5%AE%9E%E7%8E%B0%28%E4%BA%8C%29.html</link>
+  <guid>https://www.mwwztech.com/blog/2026/09/02/HALCON-Local-Deformable-Matching-%E5%AE%9E%E7%8E%B0%28%E4%BA%8C%29.html</guid>
+  <pubDate>Wed, 02 Sep 2026 08:00:00 +0800</pubDate>
+  <description>经过一段时间的编码与调试，我终于完成了 find local deformable model（局部可变形模板匹配） 的第一个可用版本。开发过程中遇到了不少问题，好在有AI的帮助，大部分问题都顺利解决了。下面主要总结一下开发过程中遇到的几个…</description>
+</item><item>
+  <title>HALCON Local Deformable Matching 实现(一)</title>
+  <link>https://www.mwwztech.com/blog/2026/08/11/HALCON-Local-Deformable-Matching-%E5%AE%9E%E7%8E%B0%28%E4%B8%80%29.html</link>
+  <guid>https://www.mwwztech.com/blog/2026/08/11/HALCON-Local-Deformable-Matching-%E5%AE%9E%E7%8E%B0%28%E4%B8%80%29.html</guid>
+  <pubDate>Tue, 11 Aug 2026 08:00:00 +0800</pubDate>
+  <description>find local deformable model 是 HALCON 中用于处理局部形变的模板匹配算子。为了理解其背后的局部形变建模思想，本文参考 Hofhauser、Steger 和 Navab 提出的 Edge-Based Temp…</description>
+</item><item>
+  <title>复现 Halcon 经典例程：find_shape_model_max_deformation.hdev</title>
+  <link>https://www.mwwztech.com/blog/2026/07/08/%E5%A4%8D%E7%8E%B0-Halcon-%E7%BB%8F%E5%85%B8%E4%BE%8B%E7%A8%8B%EF%BC%9Afind_shape_model_max_deformation.hdev.html</link>
+  <guid>https://www.mwwztech.com/blog/2026/07/08/%E5%A4%8D%E7%8E%B0-Halcon-%E7%BB%8F%E5%85%B8%E4%BE%8B%E7%A8%8B%EF%BC%9Afind_shape_model_max_deformation.hdev.html</guid>
+  <pubDate>Wed, 08 Jul 2026 08:00:00 +0800</pubDate>
+  <description>例程说明 find shape model max deformation.hdev 通过对比实验，直观展示了是否允许变形（ max deformation ）对搜索轻微变形物体的影响。该例程使用 MVTec Logo 作为模板，在一系列不…</description>
+</item><item>
+  <title>关于mwwz视觉库内存泄漏、卡死闪退问题的说明</title>
+  <link>https://www.mwwztech.com/blog/2026/06/18/%E5%85%B3%E4%BA%8Emwwz%E8%A7%86%E8%A7%89%E5%BA%93%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F%E3%80%81%E5%8D%A1%E6%AD%BB%E9%97%AA%E9%80%80%E9%97%AE%E9%A2%98%E7%9A%84%E8%AF%B4%E6%98%8E.html</link>
+  <guid>https://www.mwwztech.com/blog/2026/06/18/%E5%85%B3%E4%BA%8Emwwz%E8%A7%86%E8%A7%89%E5%BA%93%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F%E3%80%81%E5%8D%A1%E6%AD%BB%E9%97%AA%E9%80%80%E9%97%AE%E9%A2%98%E7%9A%84%E8%AF%B4%E6%98%8E.html</guid>
+  <pubDate>Thu, 18 Jun 2026 08:00:00 +0800</pubDate>
+  <description>关于内存泄漏 1. mwwz视觉库不存在内存泄漏 基于以下两点事实： - 算法经过专业内存泄漏检测工具验证，若存在内存泄漏，工具会明确输出泄漏的字节数与地址。 - 算法经过最多 100万次 或 连续24小时 不间断运行测试，期间使用 Pro…</description>
+</item><item>
+  <title>mwwz与halcon在精度上的对比：HDevelop官方例程验证</title>
+  <link>https://www.mwwztech.com/blog/2026/06/11/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94%EF%BC%9AHDevelop%E5%AE%98%E6%96%B9%E4%BE%8B%E7%A8%8B%E9%AA%8C%E8%AF%81.html</link>
+  <guid>https://www.mwwztech.com/blog/2026/06/11/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94%EF%BC%9AHDevelop%E5%AE%98%E6%96%B9%E4%BE%8B%E7%A8%8B%E9%AA%8C%E8%AF%81.html</guid>
+  <pubDate>Thu, 11 Jun 2026 08:00:00 +0800</pubDate>
+  <description>为了进一步评估 mwwz 与 halcon 的形状匹配精度，我使用 HDevelop 中的经典例程 first example shape matching.hdev 进行测试，仅将参数 SubPixel 修改为 least squares…</description>
+</item><item>
+  <title>mwwz与halcon在精度上的对比：终结篇</title>
+  <link>https://www.mwwztech.com/blog/2026/06/08/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94%EF%BC%9A%E7%BB%88%E7%BB%93%E7%AF%87.html</link>
+  <guid>https://www.mwwztech.com/blog/2026/06/08/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94%EF%BC%9A%E7%BB%88%E7%BB%93%E7%AF%87.html</guid>
+  <pubDate>Mon, 08 Jun 2026 08:00:00 +0800</pubDate>
+  <description>在 halcon 的 find shape model 算子中， SubPixel 参数提供了 least squares 、 least squares high 和 least squares very high 等选项。不难推测，它们…</description>
+</item><item>
+  <title>mwwz与halcon在精度上的对比：补充与修正</title>
+  <link>https://www.mwwztech.com/blog/2026/06/06/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94%EF%BC%9A%E8%A1%A5%E5%85%85%E4%B8%8E%E4%BF%AE%E6%AD%A3.html</link>
+  <guid>https://www.mwwztech.com/blog/2026/06/06/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94%EF%BC%9A%E8%A1%A5%E5%85%85%E4%B8%8E%E4%BF%AE%E6%AD%A3.html</guid>
+  <pubDate>Sat, 06 Jun 2026 08:00:00 +0800</pubDate>
+  <description>1. 待测试图像生成说明 - 旋转中心固定于图像中心 (320,240) ，始终不变。 - 生成的旋转矩形关于旋转中心对称，且适用于任意角度。 使用 gen rectangle2 contour xld 算子验证对称性，如下图所示： 2. …</description>
+</item><item>
+  <title>mwwz与halcon在精度上的对比</title>
+  <link>https://www.mwwztech.com/blog/2026/06/04/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94.html</link>
+  <guid>https://www.mwwztech.com/blog/2026/06/04/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94.html</guid>
+  <pubDate>Thu, 04 Jun 2026 08:00:00 +0800</pubDate>
+  <description>1. 准备工作 在 HDevelop 中使用以下代码生成模板图像和待测试图像： - 模板图像 ：尺寸为 401×301 ，在中心坐标 (200,150) 处绘制角度为 0 、半宽 160 、半高 110 的矩形。 - 待测试图像 ：尺寸为 …</description>
+</item><item>
+  <title>如何检测两幅图像的微小差异？</title>
+  <link>https://www.mwwztech.com/blog/2026/05/26/%E5%A6%82%E4%BD%95%E6%A3%80%E6%B5%8B%E4%B8%A4%E5%B9%85%E5%9B%BE%E5%83%8F%E7%9A%84%E5%BE%AE%E5%B0%8F%E5%B7%AE%E5%BC%82%EF%BC%9F.html</link>
+  <guid>https://www.mwwztech.com/blog/2026/05/26/%E5%A6%82%E4%BD%95%E6%A3%80%E6%B5%8B%E4%B8%A4%E5%B9%85%E5%9B%BE%E5%83%8F%E7%9A%84%E5%BE%AE%E5%B0%8F%E5%B7%AE%E5%BC%82%EF%BC%9F.html</guid>
+  <pubDate>Tue, 26 May 2026 08:00:00 +0800</pubDate>
+  <description>在机器视觉（如 AOI 自动光学检测、印刷包装检测）中，对比两幅图像的微小差异是核心任务。通常，完整的检测链路包含三个核心阶段： 严格对齐 $\rightarrow$ 差异提取 $\rightarrow$ 综合决策 。 📌 核心前提：图像必…</description>
+</item><item>
+  <title>最近的一些软件更新</title>
+  <link>https://www.mwwztech.com/blog/2026/04/09/%E6%9C%80%E8%BF%91%E7%9A%84%E4%B8%80%E4%BA%9B%E8%BD%AF%E4%BB%B6%E6%9B%B4%E6%96%B0.html</link>
+  <guid>https://www.mwwztech.com/blog/2026/04/09/%E6%9C%80%E8%BF%91%E7%9A%84%E4%B8%80%E4%BA%9B%E8%BD%AF%E4%BB%B6%E6%9B%B4%E6%96%B0.html</guid>
+  <pubDate>Thu, 09 Apr 2026 08:00:00 +0800</pubDate>
+  <description>模板匹配 1. 使用最新版OpenCV 4.13.0，将DLL体积精简至10M左右。 - 下图依次对应 32 位 、 64 位 版本。 2. 对比度自动计算分为低、中、高三档，覆盖全场景，无需手动调参。 - 自动计算 对比度(低) 、 对比…</description>
+</item><item>
+  <title>MaskEditor v2.0</title>
+  <link>https://www.mwwztech.com/blog/2025/11/24/MaskEditor-v2.0.html</link>
+  <guid>https://www.mwwztech.com/blog/2025/11/24/MaskEditor-v2.0.html</guid>
+  <pubDate>Mon, 24 Nov 2025 08:00:00 +0800</pubDate>
+  <description>本次更新新增了橡皮擦模式，并优化了画笔大小的实时显示功能。 🎯 核心功能模式 1. 移动模式 - 默认状态 ，用于拖动和查看画面 2. 涂鸦模式 - 用于画图操作 - 实时显示画笔大小 3. 橡皮擦模式 - 用于擦除内容 - 实时显示橡皮擦…</description>
+</item><item>
+  <title>掩膜制作小工具 MaskEditor</title>
+  <link>https://www.mwwztech.com/blog/2025/11/19/%E6%8E%A9%E8%86%9C%E5%88%B6%E4%BD%9C%E5%B0%8F%E5%B7%A5%E5%85%B7-MaskEditor.html</link>
+  <guid>https://www.mwwztech.com/blog/2025/11/19/%E6%8E%A9%E8%86%9C%E5%88%B6%E4%BD%9C%E5%B0%8F%E5%B7%A5%E5%85%B7-MaskEditor.html</guid>
+  <pubDate>Wed, 19 Nov 2025 08:00:00 +0800</pubDate>
+  <description>自己用Qt开发了一个掩膜制作小工具，便于后续在 TemplateMatchQt.exe 中进行模板创建。 基本操作： - 打开图像后，可使用以下方式交互： - 【鼠标滚轮】：缩放图像 - 【左键拖拽】： - 在移动模式下（小手图标），平移图…</description>
+</item><item>
+  <title>局部可变形模板匹配算法的初步实现</title>
+  <link>https://www.mwwztech.com/blog/2025/11/15/%E5%B1%80%E9%83%A8%E5%8F%AF%E5%8F%98%E5%BD%A2%E6%A8%A1%E6%9D%BF%E5%8C%B9%E9%85%8D%E7%AE%97%E6%B3%95%E7%9A%84%E5%88%9D%E6%AD%A5%E5%AE%9E%E7%8E%B0.html</link>
+  <guid>https://www.mwwztech.com/blog/2025/11/15/%E5%B1%80%E9%83%A8%E5%8F%AF%E5%8F%98%E5%BD%A2%E6%A8%A1%E6%9D%BF%E5%8C%B9%E9%85%8D%E7%AE%97%E6%B3%95%E7%9A%84%E5%88%9D%E6%AD%A5%E5%AE%9E%E7%8E%B0.html</guid>
+  <pubDate>Sat, 15 Nov 2025 08:00:00 +0800</pubDate>
+  <description>让我们首先理解halcon中关于2D可变形模板匹配的三个关键算子的区别： create local deformable model 、 create planar uncalib deformable model 、 create pla…</description>
+</item><item>
+  <title>模板匹配APP发布</title>
+  <link>https://www.mwwztech.com/blog/2025/08/25/%E6%A8%A1%E6%9D%BF%E5%8C%B9%E9%85%8DAPP%E5%8F%91%E5%B8%83.html</link>
+  <guid>https://www.mwwztech.com/blog/2025/08/25/%E6%A8%A1%E6%9D%BF%E5%8C%B9%E9%85%8DAPP%E5%8F%91%E5%B8%83.html</guid>
+  <pubDate>Mon, 25 Aug 2025 08:00:00 +0800</pubDate>
+  <description>最近利用空闲时间，将自己开发的模板匹配算法做成了一个APP，在新买的手机上测试了一下，效果还不错。APP下载地址在 文末 。 APP的界面设计如下：上方和下方的 加载图片 按钮分别用于导入模板图像和待匹配图像。图片加载后支持多种手势操作——…</description>
+</item><item>
+  <title>基于扫描线的多边形填充算法</title>
+  <link>https://www.mwwztech.com/blog/2025/08/12/%E5%9F%BA%E4%BA%8E%E6%89%AB%E6%8F%8F%E7%BA%BF%E7%9A%84%E5%A4%9A%E8%BE%B9%E5%BD%A2%E5%A1%AB%E5%85%85%E7%AE%97%E6%B3%95.html</link>
+  <guid>https://www.mwwztech.com/blog/2025/08/12/%E5%9F%BA%E4%BA%8E%E6%89%AB%E6%8F%8F%E7%BA%BF%E7%9A%84%E5%A4%9A%E8%BE%B9%E5%BD%A2%E5%A1%AB%E5%85%85%E7%AE%97%E6%B3%95.html</guid>
+  <pubDate>Tue, 12 Aug 2025 08:00:00 +0800</pubDate>
+  <description>Scan-Line Polygon Fill 扫描线填充算法是计算机图形学中一种高效的填充多边形内部区域的算法。与逐个像素检测的泛洪填充(Flood Fill)或边界填充(Boundary Fill)算法不同，它利用了图形的连贯性，一次处理…</description>
+</item><item>
+  <title>对halcon形状匹配算法的一点分析</title>
+  <link>https://www.mwwztech.com/blog/2025/07/26/%E5%AF%B9halcon%E5%BD%A2%E7%8A%B6%E5%8C%B9%E9%85%8D%E7%AE%97%E6%B3%95%E7%9A%84%E4%B8%80%E7%82%B9%E5%88%86%E6%9E%90.html</link>
+  <guid>https://www.mwwztech.com/blog/2025/07/26/%E5%AF%B9halcon%E5%BD%A2%E7%8A%B6%E5%8C%B9%E9%85%8D%E7%AE%97%E6%B3%95%E7%9A%84%E4%B8%80%E7%82%B9%E5%88%86%E6%9E%90.html</guid>
+  <pubDate>Sat, 26 Jul 2025 08:00:00 +0800</pubDate>
+  <description>halcon的形状匹配算法执行速度极快，以下面这张图为例，分辨率:2448×2048(500万像素)，角度范围:360°，亚像素:least squares，halcon仅用了10ms左右，如果在程序中调用，最短仅需5 - 6ms，halc…</description>
+</item><item>
+  <title>读取halcon中DXF文件创建模板</title>
+  <link>https://www.mwwztech.com/blog/2025/03/07/%E8%AF%BB%E5%8F%96halcon%E4%B8%ADDXF%E6%96%87%E4%BB%B6%E5%88%9B%E5%BB%BA%E6%A8%A1%E6%9D%BF.html</link>
+  <guid>https://www.mwwztech.com/blog/2025/03/07/%E8%AF%BB%E5%8F%96halcon%E4%B8%ADDXF%E6%96%87%E4%BB%B6%E5%88%9B%E5%BB%BA%E6%A8%A1%E6%9D%BF.html</guid>
+  <pubDate>Fri, 07 Mar 2025 08:00:00 +0800</pubDate>
+  <description>halcon中的DXF文件 在HDevelop的帮助窗口里，选择“算子”标签页，输入 dxf ，一共出现四个算子： - read contour xld dxf ：Read XLD contours from a DXF file. - r…</description>
+</item><item>
+  <title>相机标定(张正友标定法)</title>
+  <link>https://www.mwwztech.com/blog/2025/02/23/%E7%9B%B8%E6%9C%BA%E6%A0%87%E5%AE%9A%28%E5%BC%A0%E6%AD%A3%E5%8F%8B%E6%A0%87%E5%AE%9A%E6%B3%95%29.html</link>
+  <guid>https://www.mwwztech.com/blog/2025/02/23/%E7%9B%B8%E6%9C%BA%E6%A0%87%E5%AE%9A%28%E5%BC%A0%E6%AD%A3%E5%8F%8B%E6%A0%87%E5%AE%9A%E6%B3%95%29.html</guid>
+  <pubDate>Sun, 23 Feb 2025 08:00:00 +0800</pubDate>
+  <description>相机模型 针孔相机模型（Pinhole Camera Model） - 透视投影，物体离相机越远在图像中看起来越小，能够表现场景的深度信息，平行线在图像中会汇聚到消失点。 远心相机模型（Telecentric Camera Model） -…</description>
+</item><item>
+  <title>关于椭圆的研究</title>
+  <link>https://www.mwwztech.com/blog/2024/11/15/%E5%85%B3%E4%BA%8E%E6%A4%AD%E5%9C%86%E7%9A%84%E7%A0%94%E7%A9%B6.html</link>
+  <guid>https://www.mwwztech.com/blog/2024/11/15/%E5%85%B3%E4%BA%8E%E6%A4%AD%E5%9C%86%E7%9A%84%E7%A0%94%E7%A9%B6.html</guid>
+  <pubDate>Fri, 15 Nov 2024 08:00:00 +0800</pubDate>
+  <description>点到椭圆的距离 平面内任意一点P到椭圆E的最短与最长距离，其实质是以点P为圆心，与E相切的两个圆的半径。具体的求解过程利用如下事实，假设椭圆与圆的切点为Q，构造直线PQ，PQ与Q点在椭圆的切向量垂直，再联立椭圆方程，便可求出直线PQ与椭圆的…</description>
+</item>
+</channel>
+</rss>

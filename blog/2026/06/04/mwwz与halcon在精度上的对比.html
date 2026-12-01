@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mwwz与halcon在精度上的对比 - MWWZTech 开发笔记</title>
+<meta name="description" content="1. 准备工作 在 HDevelop 中使用以下代码生成模板图像和待测试图像： - 模板图像 ：尺寸为 401×301 ，在中心坐标 (200,150) 处绘制角度为 0 、半宽 160 、半高 110 的矩形。 - 待测试图像 ：尺寸为 …">
+<link rel="canonical" href="https://www.mwwztech.com/blog/2026/06/04/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94.html">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 开发笔记" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:title" content="mwwz与halcon在精度上的对比 - MWWZTech 开发笔记">
+<meta property="og:description" content="1. 准备工作 在 HDevelop 中使用以下代码生成模板图像和待测试图像： - 模板图像 ：尺寸为 401×301 ，在中心坐标 (200,150) 处绘制角度为 0 、半宽 160 、半高 110 的矩形。 - 待测试图像 ：尺寸为 …">
+<meta property="og:url" content="https://www.mwwztech.com/blog/2026/06/04/mwwz%E4%B8%8Ehalcon%E5%9C%A8%E7%B2%BE%E5%BA%A6%E4%B8%8A%E7%9A%84%E5%AF%B9%E6%AF%94.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css">
+
+</head>
+<body class="blog-post">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/#products">产品</a>
+      <a href="/#platforms">平台</a>
+      <a href="/#compare">对比</a>
+      <a href="/blog/">开发笔记</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+    </nav>
+    <a class="lang-switch" href="/en.html" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-sm" href="/#contact">获取试用</a>
+  </div>
+</header>
+<main id="main" class="wrap blog-main">
+
+<article class="post">
+  <p class="post-meta"><a href="/blog/">开发笔记</a> · 2026-06-04 · shape match · mwwz</p>
+  <h1>mwwz与halcon在精度上的对比</h1>
+  <div class="post-content"><h2>1. 准备工作</h2>
+<p>在 <code>HDevelop</code>中使用以下代码生成模板图像和待测试图像：</p>
+<ul>
+<li><p><strong>模板图像</strong>：尺寸为<code>401×301</code>，在中心坐标<code>(200,150)</code>处绘制角度为<code>0</code>、半宽<code>160</code>、半高<code>110</code>的矩形。</p>
+</li>
+<li><p><strong>待测试图像</strong>：尺寸为<code>641×481</code>，在中心坐标<code>(320,240)</code>处绘制半宽<code>160</code>、半高<code>110</code>、角度为<code>θ</code>的矩形。</p>
+</li>
+<li><p>角度<code>θ</code>分别取：<code>0°</code>、<code>11.25°</code>、<code>22.5°</code>、<code>30°</code>、<code>37.5°</code>、<code>45°</code>、<code>60°</code>。</p>
+</li>
+</ul>
+<p><img src="/images/gen_ls.png" alt="gen image" title="gen image" /></p>
+<h2>2. 开始对比</h2>
+<ul>
+<li><p>起始角度设为<code>0°</code>，角度范围为<code>90°</code>。</p>
+</li>
+<li><p>启用最小二乘法：</p>
+<ul>
+<li><p>mwwz中<code>亚像素</code>选择<code>最小二乘法</code></p>
+</li>
+<li><p>halcon中<code>亚像素</code>选择<code>least_squares_very_high</code></p>
+</li>
+</ul>
+</li>
+</ul>
+<p>理论上，匹配结果应为<code>(320,240,θ)</code>。详细对比结果如下图所示，如有错误，欢迎指正。</p>
+<p><img src="/images/result_ls.png" alt="result" title="result" /></p>
+<p><img src="/images/hls_0.png" alt="halcon-0" title="halcon-0" /></p>
+<p><img src="/images/mls_0.png" alt="mwwz-0" title="mwwz-0" /></p>
+<p><img src="/images/hls_1.png" alt="halcon-11.25" title="halcon-11.25" /></p>
+<p><img src="/images/mls_1.png" alt="mwwz-11.25" title="mwwz-11.25" /></p>
+<p><img src="/images/hls_2.png" alt="halcon-22.5" title="halcon-22.5" /></p>
+<p><img src="/images/mls_2.png" alt="mwwz-22.5" title="mwwz-22.5" /></p>
+<p><img src="/images/hls_3.png" alt="halcon-30" title="halcon-30" /></p>
+<p><img src="/images/mls_3.png" alt="mwwz-30" title="mwwz-30" /></p>
+<p><img src="/images/hls_4.png" alt="halcon-37.5" title="halcon-37.5" /></p>
+<p><img src="/images/mls_4.png" alt="mwwz-37.5" title="mwwz-37.5" /></p>
+<p><img src="/images/hls_5.png" alt="halcon-45" title="halcon-45" /></p>
+<p><img src="/images/mls_5.png" alt="mwwz-45" title="mwwz-45" /></p>
+<p><img src="/images/hls_6.png" alt="halcon-60" title="halcon-60" /></p>
+<p><img src="/images/mls_6.png" alt="mwwz-60" title="mwwz-60" /></p>
+<h2>立即下载</h2>
+<p><strong><a href="https://www.mwwztech.com/">下载地址</a></strong></p>
+</div>
+  <nav class="post-nav"><a href="/blog/2026/05/26/如何检测两幅图像的微小差异？.html">← 如何检测两幅图像的微小差异？</a>
+<a href="/blog/2026/06/06/mwwz与halcon在精度上的对比：补充与修正.html">mwwz与halcon在精度上的对比：补充与修正 →</a></nav>
+  <p class="post-back"><a href="/blog/">← 返回全部文章</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法方案，HALCON 轻量替代。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <a href="/#products">模板匹配</a>
+      <a href="/#products">2D 测量</a>
+      <a href="/#products">工具与应用</a>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <a href="/blog/">开发笔记</a>
+      <a href="https://auth.mwwztech.com/feedback">反馈支持</a>
+      <a href="/register.html">注册账号</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/contact.html">联系方式</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. 保留所有权利。</p>
+    <p><a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a></p>
+    <p class="trademark">HALCON 是 MVTec Software GmbH 的注册商标，本站与 MVTec 无关联。</p>
+  </div>
+</footer>
+</body>
+</html>
