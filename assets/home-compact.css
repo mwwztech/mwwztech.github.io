@@ -22,7 +22,7 @@
 .home .hero .lead{max-width:70ch}
 .home .hero-actions{margin:16px 0 12px}
 .home .hero-points{gap:14px;font-size:.86rem}
-.home .stats-grid{grid-template-columns:repeat(3,1fr);padding:12px 0}
+.home .stats-grid{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0}
 .home .stats-grid strong{font-size:1.15rem}
 .home .section-head{margin-bottom:16px}
 .home .section-head h2{font-size:clamp(1.35rem,2.6vw,1.8rem)}
@@ -51,15 +51,31 @@
 .home #contact .note{margin-top:10px}
 
 @media (max-width:640px){
+  .top-sticky{position:static}
+  .topbar{position:sticky;top:0;z-index:60;box-shadow:0 2px 8px rgba(15,23,42,.12)}
+  .contact-rail{display:none}
   .topbar-tag{display:none}
   .topbar-inner{justify-content:center;gap:24px;min-height:40px}
   .topbar-links a{font-size:.86rem}
   .topbar-wechat{font-size:.86rem}
-  .home section[id]{scroll-margin-top:160px}
+  .home section[id]{scroll-margin-top:56px}
+  .home .stats-grid{grid-template-columns:1fr;gap:0;padding:8px 0}
+  .home .stats-grid div{flex-direction:row;align-items:baseline;justify-content:flex-start;text-align:left;gap:8px;padding:5px 0}
+  .home .stats-grid strong{font-size:1rem;min-width:18px}
+  .home .stats-grid span{font-size:.8rem}
+  .home .cards-4{grid-template-columns:1fr;gap:8px}
+  .home .cards-4 .card{flex-direction:row;align-items:stretch;gap:0}
+  .home .cards-4 .card-media{width:96px;flex:none;aspect-ratio:auto;border-right:1px solid var(--border)}
+  .home .cards-4 .card-media img{height:100%;object-fit:cover}
+  .home .cards-4 .card-body{padding:10px 12px;gap:4px;justify-content:center}
+  .home .cards-4 .tags{display:none}
+  .home .cards-4 .card-body h4{font-size:.95rem}
+  .home .cards-4 .card-body p{font-size:.8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .home .cards-4 .card-body .meta{font-size:.72rem;margin-top:0}
+  .home .cards-4 .card-body .btn{padding:6px 10px;font-size:.8rem;margin-top:4px}
+  .home .topbar-links{gap:14px}
   .home .section{padding:26px 0}
   .home .prod img{display:none}
   .home .prod{padding:10px 12px}
   .home .prod .btn{padding:6px 10px;font-size:.8rem}
-  .home .stats-grid{grid-template-columns:1fr 1fr 1fr;gap:8px}
-  .home .stats-grid span{font-size:.72rem}
 }
