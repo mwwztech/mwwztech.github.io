@@ -1,0 +1,45 @@
+/* 首页紧凑版：减少空白与重复区块，滚动条更快到底 */
+.home .section{padding:34px 0}
+.home .hero{padding:40px 0 22px}
+.home .hero-grid{display:block}
+.home .hero-media{display:none}
+.home .hero h1{font-size:clamp(1.55rem,3vw,2.2rem);margin-bottom:12px}
+.home .hero .lead{max-width:70ch}
+.home .hero-actions{margin:16px 0 12px}
+.home .hero-points{gap:14px;font-size:.86rem}
+.home .stats-grid{grid-template-columns:repeat(3,1fr);padding:12px 0}
+.home .stats-grid strong{font-size:1.15rem}
+.home .section-head{margin-bottom:16px}
+.home .section-head h2{font-size:clamp(1.35rem,2.6vw,1.8rem)}
+.home .section-head .lead{margin-top:6px}
+.home .group-title{margin:18px 0 8px}
+
+/* 产品行 */
+.home .prod-list{display:flex;flex-direction:column;gap:8px}
+.home .prod{display:flex;align-items:center;gap:14px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.home .prod img{width:72px;height:54px;object-fit:cover;border-radius:8px;flex:none;border:1px solid var(--border)}
+.home .prod-main{flex:1;min-width:0}
+.home .prod-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.98rem;font-weight:600;color:var(--text);line-height:1.4}
+.home .prod-title .tag{margin:0;padding:2px 8px;font-size:.72rem}
+.home .prod-desc{margin:2px 0 0;color:var(--muted);font-size:.84rem;line-height:1.45}
+.home .prod .btn{flex:none}
+
+/* 表格与 FAQ 紧凑 */
+.home table th,.home table td{padding:8px 10px;font-size:.9rem}
+.home .faq details{padding:8px 0}
+.home .faq summary{font-size:.95rem}
+
+/* 关于 / 联系 */
+.home .about-grid{gap:24px}
+.home .about-list li{padding:6px 0}
+.home #contact .contact-actions{margin-top:14px}
+.home #contact .note{margin-top:10px}
+
+@media (max-width:640px){
+  .home .section{padding:26px 0}
+  .home .prod img{display:none}
+  .home .prod{padding:10px 12px}
+  .home .prod .btn{padding:6px 10px;font-size:.8rem}
+  .home .stats-grid{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .home .stats-grid span{font-size:.72rem}
+}

@@ -10,6 +10,7 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0b5cad">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home-compact.css">
 <link rel="canonical" href="https://www.mwwztech.com/">
 <link rel="alternate" hreflang="zh-CN" href="https://www.mwwztech.com/">
 <link rel="alternate" hreflang="en" href="https://www.mwwztech.com/en.html">
@@ -81,7 +82,7 @@ var _hmt = _hmt || [];
 
 
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">跳到主要内容</a>
 
 <header class="site-header">
@@ -89,7 +90,6 @@ var _hmt = _hmt || [];
     <a class="brand" href="#top" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
     <nav class="nav" aria-label="主导航">
       <a href="#products">产品</a>
-      <a href="#platforms">平台</a>
       <a href="#compare">对比</a>
       <a href="/blog/">开发笔记</a>
       <a href="#about">关于</a>
@@ -103,241 +103,97 @@ var _hmt = _hmt || [];
 <main id="main">
   <!-- 首屏 -->
   <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">工业视觉算法 · HALCON 替代方案</p>
-        <h1>用轻量算法库替代 HALCON 做工业视觉检测</h1>
-        <p class="lead">形状模板匹配、2D 测量、区域形态学，支持 C / C++ / C# / Python，Windows / Linux / Ubuntu / Android，按项目授权。</p>
-        <div class="hero-actions">
-          <a class="btn" href="#products">下载试用</a>
-          <a class="btn btn-ghost" href="#contact">预约演示</a>
-        </div>
-        <ul class="hero-points">
-          <li>演示程序可直接下载</li>
-          <li>中文技术支持</li>
-          <li>按项目 / 模块授权</li>
-        </ul>
+    <div class="wrap">
+      <p class="eyebrow">工业视觉算法 · HALCON 替代方案</p>
+      <h1>用轻量算法库替代 HALCON 做工业视觉检测</h1>
+      <p class="lead">形状模板匹配、2D 测量、区域形态学；支持 C / C++ / C# / Python，Windows / Linux / Ubuntu / Android，按项目授权。</p>
+      <div class="hero-actions">
+        <a class="btn" href="#products">下载试用</a>
+        <a class="btn btn-ghost" href="#contact">预约演示</a>
       </div>
-      <figure class="hero-media">
-        <a href="assets/mwwz_vs_halcon.png" target="_blank" rel="noopener">
-          <img src="assets/mwwz_vs_halcon.png" alt="MWWZ 与 HALCON 的能力对比示意图" fetchpriority="high">
-        </a>
-        <figcaption>MWWZ 与 HALCON 的能力对比（点击查看大图）</figcaption>
-      </figure>
+      <ul class="hero-points">
+        <li>演示程序可直接下载</li>
+        <li>中文技术支持</li>
+        <li>按项目 / 模块授权</li>
+      </ul>
     </div>
   </section>
 
   <!-- 数据条 -->
-  <section class="stats" aria-label="核心能力概览">
+  <section class="stats" id="platforms" aria-label="核心能力概览">
     <div class="wrap stats-grid">
       <div><strong>3</strong><span>核心算法模块</span></div>
       <div><strong>4</strong><span>开发语言：C / C++ / C# / Python</span></div>
-      <div><strong>4</strong><span>操作系统：Windows / Linux / Ubuntu / Android</span></div>
-      <div><strong>3</strong><span>CPU 架构：x86 / x86_64 / aarch64</span></div>
+      <div><strong>4</strong><span>平台：Windows / Linux / Ubuntu / Android</span></div>
     </div>
   </section>
 
-  <!-- 产品 -->
+  <!-- 产品与演示 -->
   <section class="section" id="products">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">产品与演示</p>
         <h2>先下载演示，再决定是否授权</h2>
-        <p class="lead">以下演示程序覆盖模板匹配、2D 测量、形态学与专用应用。具体功能、平台与依赖以下载包内说明为准。</p>
+        <p class="lead">6 个演示程序，覆盖模板匹配、2D 测量、形态学与专用应用；正式 SDK 支持四种语言、四个平台。</p>
       </div>
 
-      <h3 class="group-title">算法模块</h3>
-      <div class="cards cards-4">
-        <article class="card">
-          <div class="card-media">
-            <img src="assets/demo_mfc_x86.png" alt="形状模板匹配 MFC 演示界面" loading="lazy" decoding="async">
+      <div class="prod-list">
+        <div class="prod">
+          <img src="assets/demo_mfc_x86.png" alt="形状模板匹配 MFC 演示界面" loading="lazy" decoding="async">
+          <div class="prod-main">
+            <div class="prod-title">形状模板匹配（MFC）<span class="tag">MFC</span><span class="tag">x86</span><span class="tag">ZIP</span></div>
+            <p class="prod-desc">定位、对位、有无检测；提供 MFC 演示程序。</p>
           </div>
-          <div class="card-body">
-            <div class="tags"><span class="tag">算法模块</span><span class="tag">MFC</span><span class="tag">x86</span></div>
-            <h4>形状模板匹配（MFC）</h4>
-            <p>基于形状的模板匹配，适合定位、对位、有无检测等场景。提供 MFC 演示程序，便于快速评估。</p>
-            <p class="meta">版本 2026.11.18 · ZIP</p>
-            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_mfc_x86_2026.12.01.zip" data-download="demo_mfc_x86">下载演示</a>
-          </div>
-        </article>
+          <a class="btn btn-sm" href="https://dl.mwwztech.com/demo_mfc_x86_2026.12.01.zip" data-download="demo_mfc_x86">下载</a>
+        </div>
 
-        <article class="card">
-          <div class="card-media">
-            <img src="assets/demo_qt_x64.png" alt="形状模板匹配 QT 演示界面" loading="lazy" decoding="async">
+        <div class="prod">
+          <img src="assets/demo_qt_x64.png" alt="形状模板匹配 QT 演示界面" loading="lazy" decoding="async">
+          <div class="prod-main">
+            <div class="prod-title">形状模板匹配（QT）<span class="tag">QT</span><span class="tag">x64</span><span class="tag">ZIP</span></div>
+            <p class="prod-desc">同一套形状匹配能力的 QT 版本，适合 QT 项目集成。</p>
           </div>
-          <div class="card-body">
-            <div class="tags"><span class="tag">算法模块</span><span class="tag">QT</span><span class="tag">x64</span></div>
-            <h4>形状模板匹配（QT）</h4>
-            <p>同一套形状匹配能力的 QT 版本，适合 QT 界面项目集成与评估。</p>
-            <p class="meta">版本 2026.11.18 · ZIP</p>
-            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_qt_x64_2026.12.01.zip" data-download="demo_qt_x64">下载演示</a>
-          </div>
-        </article>
+          <a class="btn btn-sm" href="https://dl.mwwztech.com/demo_qt_x64_2026.12.01.zip" data-download="demo_qt_x64">下载</a>
+        </div>
 
-        <article class="card">
-          <div class="card-media">
-            <img src="assets/demo_meas.png" alt="2D 测量与区域形态学演示界面" loading="lazy" decoding="async">
+        <div class="prod">
+          <img src="assets/demo_meas.png" alt="2D 测量与区域形态学演示界面" loading="lazy" decoding="async">
+          <div class="prod-main">
+            <div class="prod-title">2D 测量与区域形态学<span class="tag">MFC</span><span class="tag">ZIP</span></div>
+            <p class="prod-desc">尺寸、角度、圆、直线测量，以及区域去噪、分割与处理。</p>
           </div>
-          <div class="card-body">
-            <div class="tags"><span class="tag">算法模块</span><span class="tag">MFC</span></div>
-            <h4>2D 测量与区域形态学（MFC）</h4>
-            <p>2D 测量与区域形态学算子，覆盖尺寸测量、区域处理等常用场景。</p>
-            <p class="meta">版本 2026.11.18 · ZIP</p>
-            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_meas_2026.12.01.zip" data-download="demo_meas">下载演示</a>
-          </div>
-        </article>
+          <a class="btn btn-sm" href="https://dl.mwwztech.com/demo_meas_2026.12.01.zip" data-download="demo_meas">下载</a>
+        </div>
 
-        <article class="card">
-          <div class="card-media">
-            <img src="assets/demo_cam.png" alt="接触角测量演示界面" loading="lazy" decoding="async">
+        <div class="prod">
+          <img src="assets/demo_cam.png" alt="接触角测量演示界面" loading="lazy" decoding="async">
+          <div class="prod-main">
+            <div class="prod-title">接触角测量（MFC）<span class="tag">应用</span><span class="tag">x64</span><span class="tag">ZIP</span></div>
+            <p class="prod-desc">液滴 / 接触角测量，用于润湿性与表面处理评估。</p>
           </div>
-          <div class="card-body">
-            <div class="tags"><span class="tag">应用演示</span><span class="tag">MFC</span><span class="tag">x64</span></div>
-            <h4>接触角测量（MFC）</h4>
-            <p>面向液滴 / 接触角测量的专用演示程序。</p>
-            <p class="meta">版本 2026.11.18 · ZIP</p>
-            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_cam_x64_2026.12.01.zip" data-download="demo_cam_x64">下载演示</a>
+          <a class="btn btn-sm" href="https://dl.mwwztech.com/demo_cam_x64_2026.12.01.zip" data-download="demo_cam_x64">下载</a>
+        </div>
+
+        <div class="prod">
+          <img src="assets/mask_editor.png" alt="MaskEditor 掩膜编辑工具界面" loading="lazy" decoding="async">
+          <div class="prod-main">
+            <div class="prod-title">MaskEditor 掩膜编辑<span class="tag">工具</span><span class="tag">RAR</span></div>
+            <p class="prod-desc">涂鸦 / 橡皮擦制作掩膜，便于模板创建与后处理。</p>
           </div>
-        </article>
+          <a class="btn btn-sm btn-ghost" href="https://dl.mwwztech.com/MaskEditor2.0.rar" data-download="MaskEditor2.0">下载</a>
+        </div>
+
+        <div class="prod">
+          <img src="assets/landrop_me.png" alt="LANDropMe 工具界面" loading="lazy" decoding="async">
+          <div class="prod-main">
+            <div class="prod-title">LANDropMe<span class="tag">工具</span><span class="tag">RAR</span></div>
+            <p class="prod-desc">局域网文件互传小工具，具体说明见下载包。</p>
+          </div>
+          <a class="btn btn-sm btn-ghost" href="https://dl.mwwztech.com/LANDropMe.rar" data-download="LANDropMe">下载</a>
+        </div>
       </div>
 
-      <h3 class="group-title">工具与应用</h3>
-      <div class="cards">
-        <article class="card">
-          <div class="card-media">
-            <img src="assets/mask_editor.png" alt="MaskEditor 掩膜编辑工具界面" loading="lazy" decoding="async">
-          </div>
-          <div class="card-body">
-            <div class="tags"><span class="tag">工具</span><span class="tag">RAR</span></div>
-            <h4>MaskEditor</h4>
-            <p>掩膜（Mask）编辑工具，用于标注与后处理。</p>
-            <p class="meta">RAR 压缩包</p>
-            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/MaskEditor2.0.rar" data-download="MaskEditor2.0">下载工具</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media">
-            <img src="assets/landrop_me.png" alt="LANDropMe 工具界面" loading="lazy" decoding="async">
-          </div>
-          <div class="card-body">
-            <div class="tags"><span class="tag">工具</span><span class="tag">RAR</span></div>
-            <h4>LANDropMe</h4>
-            <p>实用小工具，具体功能与使用说明见下载包。</p>
-            <p class="meta">RAR 压缩包</p>
-            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/LANDropMe.rar" data-download="LANDropMe">下载工具</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media">
-            <video controls preload="none" playsinline aria-label="Bin Packing 排样演示视频">
-              <source src="assets/cho_0.mp4" type="video/mp4">
-              您的浏览器不支持视频播放。
-            </video>
-          </div>
-          <div class="card-body">
-            <div class="tags"><span class="tag">应用演示</span><span class="tag">视频</span></div>
-            <h4>Bin Packing</h4>
-            <p>装箱 / 排样算法演示。</p>
-            <p class="meta">视频约 13 MB</p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media">
-            <video controls preload="none" playsinline aria-label="Laser Cutting 激光切割演示视频">
-              <source src="assets/cho_1.mp4" type="video/mp4">
-              您的浏览器不支持视频播放。
-            </video>
-          </div>
-          <div class="card-body">
-            <div class="tags"><span class="tag">应用演示</span><span class="tag">视频</span></div>
-            <h4>Laser Cutting</h4>
-            <p>激光切割路径演示。</p>
-            <p class="meta">视频约 12 MB</p>
-          </div>
-        </article>
-      </div>
-
-      <p class="note">演示程序以 Windows + MFC/QT 为主；正式 SDK 支持 C / C++ / C# / Python 与 Windows / Linux / Ubuntu / Android，具体模块可用性请沟通。RAR 包请使用 7-Zip / WinRAR 解压；视频文件较大，建议在 Wi-Fi 下观看。</p>
-    </div>
-  </section>
-
-  <!-- 视频 -->
-  <section class="section section-alt" id="demo-video">
-    <div class="wrap video-grid">
-      <div>
-        <p class="eyebrow">视频演示</p>
-        <h2>形状匹配的实际运行效果</h2>
-        <p class="lead">下面这段视频演示形状模板匹配的运行过程。视频约 26 MB，已设置为点击后加载，不会在打开首页时自动下载。</p>
-        <p class="note">建议在 Wi-Fi 环境下观看。</p>
-      </div>
-      <div class="video-frame">
-        <video controls preload="none" playsinline aria-label="形状模板匹配演示视频">
-          <source src="assets/shape_match2.mp4" type="video/mp4">
-          您的浏览器不支持视频播放。
-        </video>
-      </div>
-    </div>
-  </section>
-
-  <!-- 平台与语言 -->
-  <section class="section section-band" id="platforms">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">平台与语言</p>
-        <h2>跨语言、跨平台、跨架构集成</h2>
-        <p class="lead">同一套算法能力，支持主流开发语言、操作系统和 CPU 架构，方便嵌入现有视觉系统。</p>
-      </div>
-      <div class="cards cards-3">
-        <article class="platform-card">
-          <h3>开发语言</h3>
-          <div class="badges"><span>C</span><span>C++</span><span>C#</span><span>Python</span></div>
-        </article>
-        <article class="platform-card">
-          <h3>操作系统</h3>
-          <div class="badges"><span>Windows</span><span>Linux</span><span>Ubuntu</span><span>Android</span></div>
-        </article>
-        <article class="platform-card">
-          <h3>CPU 架构</h3>
-          <div class="badges"><span>x86</span><span>x86_64</span><span>aarch64</span></div>
-        </article>
-      </div>
-      <p class="note">具体模块在不同平台/架构上的可用性，以实际版本与沟通结果为准。</p>
-    </div>
-  </section>
-
-  <!-- 为什么 -->
-  <section class="section" id="why">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">为什么选择 MWWZTech</p>
-        <h2>把“能用”做成“好集成、可维护”</h2>
-        <p class="lead">不追求大而全，专注工业视觉里最常用的匹配、测量与形态学能力。</p>
-      </div>
-      <div class="cards cards-4">
-        <article class="feature">
-          <span class="num">01</span>
-          <h3>算法自研</h3>
-          <p>形状模板匹配、2D 测量、区域形态学等核心算法自研，持续迭代。</p>
-        </article>
-        <article class="feature">
-          <span class="num">02</span>
-          <h3>轻量集成</h3>
-          <p>支持 C / C++ / C# / Python，覆盖 Windows / Linux / Ubuntu / Android，便于嵌入现有项目。</p>
-        </article>
-        <article class="feature">
-          <span class="num">03</span>
-          <h3>成本可控</h3>
-          <p>按项目 / 模块授权，避免整套商业视觉库的高额授权费。</p>
-        </article>
-        <article class="feature">
-          <span class="num">04</span>
-          <h3>中文支持</h3>
-          <p>直接对接研发，中文文档与技术博客，沟通成本低。</p>
-        </article>
-      </div>
+      <p class="note">RAR 请用 7-Zip / WinRAR 解压；具体功能、平台与授权以下载包和沟通结果为准。</p>
     </div>
   </section>
 
@@ -347,7 +203,7 @@ var _hmt = _hmt || [];
       <div class="section-head">
         <p class="eyebrow">选型对比</p>
         <h2>替代 HALCON，先看这几个维度</h2>
-        <p class="lead">如果你正在评估 HALCON 的替代方案，建议从授权、部署、二次开发、支持和成本五个方面对比。</p>
+        <p class="lead">从授权、部署、二次开发、支持和成本五个方面对比。</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -359,7 +215,6 @@ var _hmt = _hmt || [];
             <tr><td>部署方式</td><td data-label="MWWZTech">Windows / Linux / Ubuntu / Android，支持 C / C++ / C# / Python</td><td data-label="传统商业视觉库（如 HALCON）">安装运行时，按授权方式部署</td></tr>
             <tr><td>二次开发</td><td data-label="MWWZTech">C / C++ / C# / Python 接口 + MFC / QT 示例</td><td data-label="传统商业视觉库（如 HALCON）">HDevelop + 自有 API 体系</td></tr>
             <tr><td>技术支持</td><td data-label="MWWZTech">中文，直接对接研发</td><td data-label="传统商业视觉库（如 HALCON）">厂商 / 代理技术支持体系</td></tr>
-            <tr><td>适用场景</td><td data-label="MWWZTech">定位、测量、形态学等固定任务</td><td data-label="传统商业视觉库（如 HALCON）">功能覆盖广，生态成熟</td></tr>
             <tr><td>成本</td><td data-label="MWWZTech">按项目可控</td><td data-label="传统商业视觉库（如 HALCON）">通常较高，按模块计费</td></tr>
           </tbody>
         </table>
@@ -369,79 +224,17 @@ var _hmt = _hmt || [];
     </div>
   </section>
 
-  <!-- 场景 -->
-  <section class="section" id="scenarios">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">应用场景</p>
-        <h2>这些任务，用轻量算法就能覆盖</h2>
-      </div>
-      <div class="cards cards-4">
-        <article class="scenario">
-          <span class="num">01</span>
-          <h3>定位与对位</h3>
-          <p>形状模板匹配用于工件定位、角度校正、有无检测。</p>
-        </article>
-        <article class="scenario">
-          <span class="num">02</span>
-          <h3>尺寸测量</h3>
-          <p>2D 测量用于长度、角度、圆、直线等尺寸检测。</p>
-        </article>
-        <article class="scenario">
-          <span class="num">03</span>
-          <h3>区域处理</h3>
-          <p>区域形态学用于去噪、分割、缺陷区域处理。</p>
-        </article>
-        <article class="scenario">
-          <span class="num">04</span>
-          <h3>接触角 / 液滴</h3>
-          <p>接触角测量用于润湿性、表面处理效果评估。</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 文档 -->
-  <section class="section section-alt" id="docs">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">文档与技术文章</p>
-        <h2>把实现细节写下来</h2>
-        <p class="lead">开发笔记记录了算法实现、HALCON 替代实践与工程问题处理。</p>
-      </div>
-      <div class="cards cards-3">
-        <a class="link-card" href="/blog/">
-          <h3>开发笔记</h3>
-          <p>算法实现细节、HALCON 替代实践与工程笔记。</p>
-          <span>访问博客 →</span>
-        </a>
-        <a class="link-card" href="/blog/2026/10/15/HALCON-Perspective-Deformable-Matching-实现.html" target="_blank" rel="noopener">
-          <h3>HALCON Perspective Deformable Matching 实现</h3>
-          <p>透视形变匹配的实现思路。</p>
-          <span>阅读文章 →</span>
-        </a>
-        <a class="link-card" href="/blog/">
-          <h3>全部文章</h3>
-          <p>查看更多技术文章与更新。</p>
-          <span>查看全部 →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- 关于 -->
   <section class="section" id="about">
     <div class="wrap about-grid">
       <div>
         <p class="eyebrow">关于 MWWZTech</p>
-        <h2>专注工业视觉算法，做可落地的替代方案</h2>
-        <p>MWWZTech 专注于工业机器视觉算法研发，提供 HALCON 的轻量替代方案。核心能力包括基于形状的模板匹配、2D 测量、区域形态学与专用测量应用。</p>
-        <p>目前已提供 MFC / QT 演示程序；正式 SDK 支持 C / C++ / C# / Python 与 Windows / Linux / Ubuntu / Android，支持按项目授权与定制合作。我们更关注算法在真实产线上的稳定性、集成成本与可维护性。</p>
+        <h2>专注工业视觉算法</h2>
+        <p>MWWZTech 提供 HALCON 的轻量替代方案：形状模板匹配、2D 测量、区域形态学与专用测量应用，关注真实产线上的稳定性、集成成本与可维护性。</p>
       </div>
       <ul class="about-list">
         <li><strong>自研算法</strong><span>核心算法自主实现，持续迭代。</span></li>
         <li><strong>可先评估</strong><span>演示程序直接下载，先验证再合作。</span></li>
-        <li><strong>中文支持</strong><span>直接对接研发，沟通成本低。</span></li>
         <li><strong>按项目授权</strong><span>按实际模块与规模授权。</span></li>
       </ul>
     </div>
@@ -457,23 +250,15 @@ var _hmt = _hmt || [];
       <div class="faq">
         <details>
           <summary>MWWZTech 能直接替换 HALCON 吗？</summary>
-          <p>不是 API 级直接替换，而是提供同类算法能力。已有项目需要按接口、算子和场景做迁移评估。</p>
+          <p>不是 API 级直接替换，而是提供同类算法能力；已有项目需要按接口、算子和场景做迁移评估。</p>
         </details>
         <details>
           <summary>支持哪些平台和开发语言？</summary>
-          <p>支持 C、C++、C#、Python；操作系统支持 Windows、Linux、Ubuntu、Android；CPU 架构支持 x86、x86_64、aarch64。具体模块在不同平台上的可用性，以实际版本和沟通结果为准。</p>
+          <p>支持 C、C++、C#、Python；操作系统支持 Windows、Linux、Ubuntu、Android；CPU 架构支持 x86、x86_64、aarch64。具体模块可用性以实际版本和沟通为准。</p>
         </details>
         <details>
           <summary>如何授权和收费？</summary>
-          <p>按项目 / 模块授权。具体范围与报价，请提供应用场景、图像尺寸和节拍要求后沟通。</p>
-        </details>
-        <details>
-          <summary>演示程序有时间限制吗？</summary>
-          <p>演示程序用于评估，正式使用需获得授权；具体限制以演示包内说明为准。</p>
-        </details>
-        <details>
-          <summary>是否提供源码或定制？</summary>
-          <p>视合作方式而定，可沟通定制开发与技术支持。</p>
+          <p>按项目 / 模块授权。请提供应用场景、图像尺寸和节拍要求，我们给出模块建议与报价。</p>
         </details>
       </div>
     </div>
@@ -481,33 +266,16 @@ var _hmt = _hmt || [];
 
   <!-- 联系 -->
   <section class="section" id="contact">
-    <div class="wrap contact-grid">
-      <div>
-        <p class="eyebrow">联系与试用</p>
-        <h2>告诉我们你的场景，获取合适的方案</h2>
-        <p>请尽量说明：应用场景（定位 / 测量 / 缺陷 / 接触角）、图像尺寸、节拍要求、目标平台（Windows / Linux / Ubuntu / Android）、开发语言（C / C++ / C# / Python）、CPU 架构（x86 / x86_64 / aarch64）。我们会据此给出模块建议与授权方式。</p>
-        <div class="contact-actions">
-          <a class="btn" href="mailto:mwwz@qq.com?subject=MWWZTech%20%E6%96%B9%E6%A1%88%E5%92%A8%E8%AF%A2">发送邮件</a>
-          <a class="btn btn-ghost" href="https://auth.mwwztech.com/feedback" target="_blank" rel="noopener">提交反馈</a>
-          <a class="btn btn-ghost" href="assets/wechat.png" target="_blank" rel="noopener" data-open-wechat>微信</a>
-        </div>
-        <p class="note">邮箱：mwwz@qq.com · 也可先<a href="/register.html">注册账号</a>，用于软件授权审核。</p>
+    <div class="wrap">
+      <p class="eyebrow">联系与试用</p>
+      <h2>告诉我们你的场景</h2>
+      <p>请说明：应用场景（定位 / 测量 / 缺陷 / 接触角）、图像尺寸、节拍要求、目标平台、开发语言与 CPU 架构。我们会据此给出模块建议与授权方式。</p>
+      <div class="contact-actions">
+        <a class="btn" href="mailto:mwwz@qq.com?subject=MWWZTech%20%E6%96%B9%E6%A1%88%E5%92%A8%E8%AF%A2">发送邮件</a>
+        <a class="btn btn-ghost" href="https://auth.mwwztech.com/feedback" target="_blank" rel="noopener">提交反馈</a>
+        <a class="btn btn-ghost" href="assets/wechat.png" target="_blank" rel="noopener" data-open-wechat>微信</a>
       </div>
-      <div class="contact-card">
-        <h3>快速联系</h3>
-        <div class="contact-card-body">
-          <dl>
-            <div><dt>邮箱</dt><dd><a href="mailto:mwwz@qq.com">mwwz@qq.com</a></dd></div>
-            <div><dt>反馈</dt><dd><a href="https://auth.mwwztech.com/feedback" target="_blank" rel="noopener">在线提交</a></dd></div>
-            <div><dt>注册</dt><dd><a href="/register.html">注册账号</a></dd></div>
-            <div><dt>博客</dt><dd><a href="/blog/">开发笔记</a></dd></div>
-          </dl>
-          <figure class="wechat-figure">
-            <img src="assets/wechat.png" alt="MWWZTech 微信二维码" width="170" height="170" loading="eager" decoding="async">
-            <figcaption>扫码加微信</figcaption>
-          </figure>
-        </div>
-      </div>
+      <p class="note">邮箱：mwwz@qq.com · 也可先<a href="/register.html">注册账号</a>，用于软件授权审核。</p>
     </div>
   </section>
 </main>
@@ -628,4 +396,3 @@ var _hmt = _hmt || [];
 <script src="assets/contact.js" defer></script>
 </body>
 </html>
-
