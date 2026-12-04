@@ -1,3 +1,12 @@
+/* 顶部联系方式条 */
+.topbar{background:var(--brand);color:#fff}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+.topbar-tag{font-size:.82rem;opacity:.85;letter-spacing:.04em}
+.topbar-links{display:flex;align-items:center;gap:20px}
+.topbar-links a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:.92rem;white-space:nowrap}
+.topbar-links a:hover{text-decoration:underline}
+.topbar-links svg{width:16px;height:16px}
+
 /* 首页紧凑版：减少空白与重复区块，滚动条更快到底 */
 .home .section{padding:34px 0}
 .home .hero{padding:40px 0 22px}
@@ -36,6 +45,9 @@
 .home #contact .note{margin-top:10px}
 
 @media (max-width:640px){
+  .topbar-tag{display:none}
+  .topbar-inner{justify-content:center;gap:24px;min-height:40px}
+  .topbar-links a{font-size:.86rem}
   .home .section{padding:26px 0}
   .home .prod img{display:none}
   .home .prod{padding:10px 12px}

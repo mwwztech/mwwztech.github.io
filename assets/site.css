@@ -162,6 +162,7 @@ tr:last-child td{border-bottom:0}
 .site-footer a:hover{color:#fff}
 .footer-bottom{border-top:1px solid #1e293b;margin-top:32px;padding-top:18px;display:grid;gap:6px}
 .footer-bottom p{margin:0;font-size:.78rem;color:#94a3b8}
+.footer-bottom a{display:inline;margin-bottom:0}
 .trademark{color:#64748b}
 
 /* 弹窗 */

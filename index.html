@@ -85,6 +85,23 @@ var _hmt = _hmt || [];
 <body class="home">
 <a class="skip" href="#main">跳到主要内容</a>
 
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="topbar-tag">工业视觉算法 · HALCON 替代方案</span>
+    <div class="topbar-links">
+      <a href="assets/wechat.png" target="_blank" rel="noopener" data-open-wechat aria-label="微信咨询">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9.5 4.5c-3.6 0-6.5 2.4-6.5 5.4 0 1.7 1 3.2 2.5 4.2l-.6 2.2 2.4-1.2c.7.2 1.4.3 2.2.3 3.6 0 6.5-2.4 6.5-5.4S13.1 4.5 9.5 4.5z"/><path d="M15.2 9.1c2.9 0 5.3 2 5.3 4.5 0 1.4-.8 2.7-2 3.5l.5 1.8-2-1c-.6.2-1.2.2-1.8.2-2.9 0-5.3-2-5.3-4.5s2.4-4.5 5.3-4.5z"/></svg>
+        微信咨询
+      </a>
+      <a href="mailto:mwwz@qq.com" aria-label="邮箱咨询">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 6 8 6 8-6"/></svg>
+        mwwz@qq.com
+      </a>
+    </div>
+  </div>
+</div>
+
+
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="MWWZTech 首页">MWWZ<span>TECH</span></a>
@@ -92,7 +109,7 @@ var _hmt = _hmt || [];
       <a href="#products">产品</a>
       <a href="#compare">对比</a>
       <a href="/blog/">开发笔记</a>
-      <a href="#about">关于</a>
+      <a href="/about.html">关于</a>
       <a href="#contact">联系</a>
     </nav>
     <a class="lang-switch" href="en.html" hreflang="en" lang="en">EN</a>
@@ -137,43 +154,62 @@ var _hmt = _hmt || [];
         <p class="lead">6 个演示程序，覆盖模板匹配、2D 测量、形态学与专用应用；正式 SDK 支持四种语言、四个平台。</p>
       </div>
 
+      <div class="cards cards-4">
+        <article class="card">
+          <div class="card-media">
+            <img src="assets/demo_mfc_x86.png" alt="形状模板匹配 MFC 演示界面" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <div class="tags"><span class="tag">算法模块</span><span class="tag">MFC</span><span class="tag">x86</span></div>
+            <h4>形状模板匹配（MFC）</h4>
+            <p>基于形状的模板匹配，适合定位、对位、有无检测等场景。提供 MFC 演示程序，便于快速评估。</p>
+            <p class="meta">版本 2026.11.18 · ZIP</p>
+            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_mfc_x86_2026.12.01.zip" data-download="demo_mfc_x86">下载演示</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media">
+            <img src="assets/demo_qt_x64.png" alt="形状模板匹配 QT 演示界面" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <div class="tags"><span class="tag">算法模块</span><span class="tag">QT</span><span class="tag">x64</span></div>
+            <h4>形状模板匹配（QT）</h4>
+            <p>同一套形状匹配能力的 QT 版本，适合 QT 界面项目集成与评估。</p>
+            <p class="meta">版本 2026.11.18 · ZIP</p>
+            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_qt_x64_2026.12.01.zip" data-download="demo_qt_x64">下载演示</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media">
+            <img src="assets/demo_meas.png" alt="2D 测量与区域形态学演示界面" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <div class="tags"><span class="tag">算法模块</span><span class="tag">MFC</span></div>
+            <h4>2D 测量与区域形态学（MFC）</h4>
+            <p>2D 测量与区域形态学算子，覆盖尺寸测量、区域处理等常用场景。</p>
+            <p class="meta">版本 2026.11.18 · ZIP</p>
+            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_meas_2026.12.01.zip" data-download="demo_meas">下载演示</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media">
+            <img src="assets/demo_cam.png" alt="接触角测量演示界面" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <div class="tags"><span class="tag">应用演示</span><span class="tag">MFC</span><span class="tag">x64</span></div>
+            <h4>接触角测量（MFC）</h4>
+            <p>面向液滴 / 接触角测量的专用演示程序。</p>
+            <p class="meta">版本 2026.11.18 · ZIP</p>
+            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_cam_x64_2026.12.01.zip" data-download="demo_cam_x64">下载演示</a>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="group-title">工具与应用</h3>
       <div class="prod-list">
-        <div class="prod">
-          <img src="assets/demo_mfc_x86.png" alt="形状模板匹配 MFC 演示界面" loading="lazy" decoding="async">
-          <div class="prod-main">
-            <div class="prod-title">形状模板匹配（MFC）<span class="tag">MFC</span><span class="tag">x86</span><span class="tag">ZIP</span></div>
-            <p class="prod-desc">定位、对位、有无检测；提供 MFC 演示程序。</p>
-          </div>
-          <a class="btn btn-sm" href="https://dl.mwwztech.com/demo_mfc_x86_2026.12.01.zip" data-download="demo_mfc_x86">下载</a>
-        </div>
-
-        <div class="prod">
-          <img src="assets/demo_qt_x64.png" alt="形状模板匹配 QT 演示界面" loading="lazy" decoding="async">
-          <div class="prod-main">
-            <div class="prod-title">形状模板匹配（QT）<span class="tag">QT</span><span class="tag">x64</span><span class="tag">ZIP</span></div>
-            <p class="prod-desc">同一套形状匹配能力的 QT 版本，适合 QT 项目集成。</p>
-          </div>
-          <a class="btn btn-sm" href="https://dl.mwwztech.com/demo_qt_x64_2026.12.01.zip" data-download="demo_qt_x64">下载</a>
-        </div>
-
-        <div class="prod">
-          <img src="assets/demo_meas.png" alt="2D 测量与区域形态学演示界面" loading="lazy" decoding="async">
-          <div class="prod-main">
-            <div class="prod-title">2D 测量与区域形态学<span class="tag">MFC</span><span class="tag">ZIP</span></div>
-            <p class="prod-desc">尺寸、角度、圆、直线测量，以及区域去噪、分割与处理。</p>
-          </div>
-          <a class="btn btn-sm" href="https://dl.mwwztech.com/demo_meas_2026.12.01.zip" data-download="demo_meas">下载</a>
-        </div>
-
-        <div class="prod">
-          <img src="assets/demo_cam.png" alt="接触角测量演示界面" loading="lazy" decoding="async">
-          <div class="prod-main">
-            <div class="prod-title">接触角测量（MFC）<span class="tag">应用</span><span class="tag">x64</span><span class="tag">ZIP</span></div>
-            <p class="prod-desc">液滴 / 接触角测量，用于润湿性与表面处理评估。</p>
-          </div>
-          <a class="btn btn-sm" href="https://dl.mwwztech.com/demo_cam_x64_2026.12.01.zip" data-download="demo_cam_x64">下载</a>
-        </div>
-
         <div class="prod">
           <img src="assets/mask_editor.png" alt="MaskEditor 掩膜编辑工具界面" loading="lazy" decoding="async">
           <div class="prod-main">
@@ -225,46 +261,8 @@ var _hmt = _hmt || [];
   </section>
 
   <!-- 关于 -->
-  <section class="section" id="about">
-    <div class="wrap about-grid">
-      <div>
-        <p class="eyebrow">关于 MWWZTech</p>
-        <h2>专注工业视觉算法</h2>
-        <p>MWWZTech 提供 HALCON 的轻量替代方案：形状模板匹配、2D 测量、区域形态学与专用测量应用，关注真实产线上的稳定性、集成成本与可维护性。</p>
-      </div>
-      <ul class="about-list">
-        <li><strong>自研算法</strong><span>核心算法自主实现，持续迭代。</span></li>
-        <li><strong>可先评估</strong><span>演示程序直接下载，先验证再合作。</span></li>
-        <li><strong>按项目授权</strong><span>按实际模块与规模授权。</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section section-alt" id="faq">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">常见问题</p>
-        <h2>合作前，你可能会问</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>MWWZTech 能直接替换 HALCON 吗？</summary>
-          <p>不是 API 级直接替换，而是提供同类算法能力；已有项目需要按接口、算子和场景做迁移评估。</p>
-        </details>
-        <details>
-          <summary>支持哪些平台和开发语言？</summary>
-          <p>支持 C、C++、C#、Python；操作系统支持 Windows、Linux、Ubuntu、Android；CPU 架构支持 x86、x86_64、aarch64。具体模块可用性以实际版本和沟通为准。</p>
-        </details>
-        <details>
-          <summary>如何授权和收费？</summary>
-          <p>按项目 / 模块授权。请提供应用场景、图像尺寸和节拍要求，我们给出模块建议与报价。</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- 联系 -->
+<!-- FAQ -->
+<!-- 联系 -->
   <section class="section" id="contact">
     <div class="wrap">
       <p class="eyebrow">联系与试用</p>
