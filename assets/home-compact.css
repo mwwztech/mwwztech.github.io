@@ -1,14 +1,17 @@
 /* 顶部联系方式条 */
+.top-sticky{position:sticky;top:0;z-index:60;background:#fff}
+.top-sticky .site-header{position:static;top:auto;z-index:auto}
 .topbar{background:var(--brand);color:#fff}
-.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
-.topbar-tag{font-size:.82rem;opacity:.85;letter-spacing:.04em}
-.topbar-links{display:flex;align-items:center;gap:20px}
-.topbar-links a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:.92rem;white-space:nowrap}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;flex-wrap:nowrap}
+.topbar-tag{font-size:.82rem;opacity:.85;letter-spacing:.04em;white-space:nowrap}
+.topbar-links{display:flex;align-items:center;gap:18px;flex-wrap:nowrap}
+.topbar-links a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:.92rem;white-space:nowrap;flex:0 0 auto}
 .topbar-links a:hover{text-decoration:underline}
-.topbar-links svg{width:16px;height:16px}
+.topbar-links svg{width:16px;height:16px;flex:0 0 16px;display:block}
 
 /* 首页紧凑版：减少空白与重复区块，滚动条更快到底 */
 .home .section{padding:34px 0}
+.home section[id]{scroll-margin-top:120px}
 .home .hero{padding:40px 0 22px}
 .home .hero-grid{display:block}
 .home .hero-media{display:none}
@@ -48,6 +51,7 @@
   .topbar-tag{display:none}
   .topbar-inner{justify-content:center;gap:24px;min-height:40px}
   .topbar-links a{font-size:.86rem}
+  .home section[id]{scroll-margin-top:160px}
   .home .section{padding:26px 0}
   .home .prod img{display:none}
   .home .prod{padding:10px 12px}

@@ -9,7 +9,8 @@
 <meta name="author" content="MWWZTech">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0b5cad">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261204">
+<link rel="stylesheet" href="assets/home-compact.css?v=20261204">
 <link rel="canonical" href="https://www.mwwztech.com/en.html">
 <link rel="alternate" hreflang="zh-CN" href="https://www.mwwztech.com/">
 <link rel="alternate" hreflang="en" href="https://www.mwwztech.com/en.html">
@@ -77,57 +78,65 @@ var _hmt = _hmt || [];
 
 
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to main content</a>
+
+<div class="top-sticky">
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="topbar-tag">Industrial Vision Algorithms · HALCON Alternative</span>
+    <div class="topbar-links">
+      <a href="assets/wechat.png" target="_blank" rel="noopener" data-open-wechat aria-label="WeChat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9.5 4.5c-3.6 0-6.5 2.4-6.5 5.4 0 1.7 1 3.2 2.5 4.2l-.6 2.2 2.4-1.2c.7.2 1.4.3 2.2.3 3.6 0 6.5-2.4 6.5-5.4S13.1 4.5 9.5 4.5z"/><path d="M15.2 9.1c2.9 0 5.3 2 5.3 4.5 0 1.4-.8 2.7-2 3.5l.5 1.8-2-1c-.6.2-1.2.2-1.8.2-2.9 0-5.3-2-5.3-4.5s2.4-4.5 5.3-4.5z"/></svg>
+        WeChat
+      </a>
+      <a href="mailto:mwwz@qq.com" aria-label="Email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 6 8 6 8-6"/></svg>
+        mwwz@qq.com
+      </a>
+    </div>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="MWWZTech home">MWWZ<span>TECH</span></a>
     <nav class="nav" aria-label="Main navigation">
       <a href="#products">Products</a>
-      <a href="#platforms">Platforms</a>
       <a href="#compare">Compare</a>
       <a href="/blog/">Blog</a>
-      <a href="#about">About</a>
+      <a href="/about.html">About</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="lang-switch" href="index.html" hreflang="zh-CN" lang="zh-CN">中文</a>
     <a class="btn btn-sm" href="#contact">Get a Trial</a>
   </div>
 </header>
+</div>
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Industrial Vision · HALCON Alternative</p>
-        <h1>Replace HALCON with a lightweight vision library</h1>
-        <p class="lead">Shape-based template matching, 2D metrology and region morphology. C / C++ / C# / Python on Windows / Linux / Ubuntu / Android. Licensed per project.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#products">Download Demos</a>
-          <a class="btn btn-ghost" href="#contact">Book a Demo</a>
-        </div>
-        <ul class="hero-points">
-          <li>Demos available for direct download</li>
-          <li>Direct engineering support</li>
-          <li>Per-project / per-module licensing</li>
-        </ul>
+    <div class="wrap">
+      <p class="eyebrow">Industrial Vision · HALCON Alternative</p>
+      <h1>Replace HALCON with a lightweight vision library</h1>
+      <p class="lead">Shape-based template matching, 2D metrology and region morphology; C / C++ / C# / Python on Windows / Linux / Ubuntu / Android. Per-project licensing.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#products">Download Demo</a>
+        <a class="btn btn-ghost" href="#contact">Book a Demo</a>
       </div>
-      <figure class="hero-media">
-        <a href="assets/mwwz_vs_halcon.png" target="_blank" rel="noopener">
-          <img src="assets/mwwz_vs_halcon.png" alt="MWWZ vs HALCON capability comparison" fetchpriority="high">
-        </a>
-        <figcaption>MWWZ vs HALCON capability comparison (click to enlarge)</figcaption>
-      </figure>
+      <ul class="hero-points">
+        <li>Demos available for download</li>
+        <li>Direct engineering support</li>
+        <li>Per-project / per-module licensing</li>
+      </ul>
     </div>
   </section>
 
-  <section class="stats" aria-label="Capability overview">
+  <section class="stats" id="platforms" aria-label="Capability overview">
     <div class="wrap stats-grid">
       <div><strong>3</strong><span>Core algorithm modules</span></div>
       <div><strong>4</strong><span>Languages: C / C++ / C# / Python</span></div>
-      <div><strong>4</strong><span>OS: Windows / Linux / Ubuntu / Android</span></div>
-      <div><strong>3</strong><span>CPU: x86 / x86_64 / aarch64</span></div>
+      <div><strong>4</strong><span>Platforms: Windows / Linux / Ubuntu / Android</span></div>
     </div>
   </section>
 
@@ -136,10 +145,9 @@ var _hmt = _hmt || [];
       <div class="section-head">
         <p class="eyebrow">Products and Demos</p>
         <h2>Try the demo first, then decide on licensing</h2>
-        <p class="lead">The demos cover template matching, 2D metrology, morphology and dedicated applications. Feature set, platform support and dependencies are documented in each download package.</p>
+        <p class="lead">Six demos covering template matching, 2D metrology, morphology and dedicated applications; the production SDK supports four languages and four platforms.</p>
       </div>
 
-      <h3 class="group-title">Algorithm Modules</h3>
       <div class="cards cards-4">
         <article class="card">
           <div class="card-media">
@@ -150,7 +158,7 @@ var _hmt = _hmt || [];
             <h4>Shape Template Matching (MFC)</h4>
             <p>Shape-based template matching for positioning, alignment and presence/absence checks. Includes an MFC demo for quick evaluation.</p>
             <p class="meta">Version 2026.11.18 · ZIP</p>
-            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_mfc_x86_2026.11.18.zip" data-download="demo_mfc_x86">Download Demo</a>
+            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_mfc_x86_2026.12.01.zip" data-download="demo_mfc_x86">Download Demo</a>
           </div>
         </article>
 
@@ -163,7 +171,7 @@ var _hmt = _hmt || [];
             <h4>Shape Template Matching (QT)</h4>
             <p>The same shape-matching engine in a QT build, suitable for QT-based UI integration and evaluation.</p>
             <p class="meta">Version 2026.11.18 · ZIP</p>
-            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_qt_x64_2026.11.18.zip" data-download="demo_qt_x64">Download Demo</a>
+            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_qt_x64_2026.12.01.zip" data-download="demo_qt_x64">Download Demo</a>
           </div>
         </article>
 
@@ -176,7 +184,7 @@ var _hmt = _hmt || [];
             <h4>2D Metrology and Region Morphology (MFC)</h4>
             <p>2D metrology and region-morphology operators for dimensional measurement and region processing.</p>
             <p class="meta">Version 2026.11.18 · ZIP</p>
-            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_meas_2026.11.18.zip" data-download="demo_meas">Download Demo</a>
+            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_meas_2026.12.01.zip" data-download="demo_meas">Download Demo</a>
           </div>
         </article>
 
@@ -189,145 +197,33 @@ var _hmt = _hmt || [];
             <h4>Contact Angle Measurement (MFC)</h4>
             <p>A dedicated demo for droplet and contact-angle measurement.</p>
             <p class="meta">Version 2026.11.18 · ZIP</p>
-            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_cam_x64_2026.11.18.zip" data-download="demo_cam_x64">Download Demo</a>
+            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/demo_cam_x64_2026.12.01.zip" data-download="demo_cam_x64">Download Demo</a>
           </div>
         </article>
       </div>
 
       <h3 class="group-title">Tools and Applications</h3>
-      <div class="cards">
-        <article class="card">
-          <div class="card-media">
-            <img src="assets/mask_editor.png" alt="MaskEditor mask editing tool interface" loading="lazy" decoding="async">
+      <div class="prod-list">
+        <div class="prod">
+          <img src="assets/mask_editor.png" alt="MaskEditor mask editing tool interface" loading="lazy" decoding="async">
+          <div class="prod-main">
+            <div class="prod-title">MaskEditor mask editing<span class="tag">Tool</span><span class="tag">RAR</span></div>
+            <p class="prod-desc">Mask editing tool for annotation and post-processing.</p>
           </div>
-          <div class="card-body">
-            <div class="tags"><span class="tag">Tool</span><span class="tag">RAR</span></div>
-            <h4>MaskEditor</h4>
-            <p>Mask editing tool for annotation and post-processing.</p>
-            <p class="meta">RAR package</p>
-            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/MaskEditor2.0.rar" data-download="MaskEditor2.0">Download Tool</a>
-          </div>
-        </article>
+          <a class="btn btn-sm btn-ghost" href="https://dl.mwwztech.com/MaskEditor2.0.rar" data-download="MaskEditor2.0">Download</a>
+        </div>
 
-        <article class="card">
-          <div class="card-media">
-            <img src="assets/landrop_me.png" alt="LANDropMe utility interface" loading="lazy" decoding="async">
+        <div class="prod">
+          <img src="assets/landrop_me.png" alt="LANDropMe utility interface" loading="lazy" decoding="async">
+          <div class="prod-main">
+            <div class="prod-title">LANDropMe<span class="tag">Tool</span><span class="tag">RAR</span></div>
+            <p class="prod-desc">A small utility; see the download package for features and usage.</p>
           </div>
-          <div class="card-body">
-            <div class="tags"><span class="tag">Tool</span><span class="tag">RAR</span></div>
-            <h4>LANDropMe</h4>
-            <p>A small utility; see the download package for features and usage.</p>
-            <p class="meta">RAR package</p>
-            <a class="btn btn-sm btn-block" href="https://dl.mwwztech.com/LANDropMe.rar" data-download="LANDropMe">Download Tool</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media">
-            <video controls preload="none" playsinline aria-label="Bin Packing nesting demo video">
-              <source src="assets/cho_0.mp4" type="video/mp4">
-              Your browser does not support HTML5 video.
-            </video>
-          </div>
-          <div class="card-body">
-            <div class="tags"><span class="tag">App Demo</span><span class="tag">Video</span></div>
-            <h4>Bin Packing</h4>
-            <p>Bin-packing and nesting algorithm demo.</p>
-            <p class="meta">Video ~13 MB</p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media">
-            <video controls preload="none" playsinline aria-label="Laser Cutting path demo video">
-              <source src="assets/cho_1.mp4" type="video/mp4">
-              Your browser does not support HTML5 video.
-            </video>
-          </div>
-          <div class="card-body">
-            <div class="tags"><span class="tag">App Demo</span><span class="tag">Video</span></div>
-            <h4>Laser Cutting</h4>
-            <p>Laser-cutting path demo.</p>
-            <p class="meta">Video ~12 MB</p>
-          </div>
-        </article>
+          <a class="btn btn-sm btn-ghost" href="https://dl.mwwztech.com/LANDropMe.rar" data-download="LANDropMe">Download</a>
+        </div>
       </div>
 
-      <p class="note">Demos are primarily Windows + MFC/QT builds. The production SDK supports C / C++ / C# / Python on Windows / Linux / Ubuntu / Android; module availability may vary. RAR packages require 7-Zip or WinRAR. Videos are large; Wi-Fi is recommended.</p>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="demo-video">
-    <div class="wrap video-grid">
-      <div>
-        <p class="eyebrow">Video Demo</p>
-        <h2>Shape matching in action</h2>
-        <p class="lead">This video shows shape-based template matching running on a real image. It is about 26 MB and loads only when you press play — it will not auto-download when the page opens.</p>
-        <p class="note">Wi-Fi recommended.</p>
-      </div>
-      <div class="video-frame">
-        <video controls preload="none" playsinline aria-label="Shape template matching demo video">
-          <source src="assets/shape_match2.mp4" type="video/mp4">
-          Your browser does not support HTML5 video.
-        </video>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-band" id="platforms">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Platforms and Languages</p>
-        <h2>Cross-language, cross-platform, cross-architecture</h2>
-        <p class="lead">One algorithm stack, available across mainstream languages, operating systems and CPU architectures, so it fits into your existing vision system.</p>
-      </div>
-      <div class="cards cards-3">
-        <article class="platform-card">
-          <h3>Languages</h3>
-          <div class="badges"><span>C</span><span>C++</span><span>C#</span><span>Python</span></div>
-        </article>
-        <article class="platform-card">
-          <h3>Operating Systems</h3>
-          <div class="badges"><span>Windows</span><span>Linux</span><span>Ubuntu</span><span>Android</span></div>
-        </article>
-        <article class="platform-card">
-          <h3>CPU Architectures</h3>
-          <div class="badges"><span>x86</span><span>x86_64</span><span>aarch64</span></div>
-        </article>
-      </div>
-      <p class="note">Module availability may vary by platform and architecture; please confirm with us for your target setup.</p>
-    </div>
-  </section>
-
-  <section class="section" id="why">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Why MWWZTech</p>
-        <h2>Built to integrate, not just to run</h2>
-        <p class="lead">We focus on the matching, metrology and morphology capabilities industrial vision projects use most — not on being everything to everyone.</p>
-      </div>
-      <div class="cards cards-4">
-        <article class="feature">
-          <span class="num">01</span>
-          <h3>In-house algorithms</h3>
-          <p>Shape matching, 2D metrology and region morphology are developed in-house and continuously improved.</p>
-        </article>
-        <article class="feature">
-          <span class="num">02</span>
-          <h3>Lightweight integration</h3>
-          <p>C / C++ / C# / Python APIs on Windows / Linux / Ubuntu / Android, designed to embed into existing projects.</p>
-        </article>
-        <article class="feature">
-          <span class="num">03</span>
-          <h3>Predictable cost</h3>
-          <p>Per-project and per-module licensing avoids the cost of a full commercial vision suite.</p>
-        </article>
-        <article class="feature">
-          <span class="num">04</span>
-          <h3>Direct support</h3>
-          <p>Talk directly to the engineers who build the algorithms.</p>
-        </article>
-      </div>
+      <p class="note">RAR packages require 7-Zip or WinRAR. Feature set, platform support and licensing are subject to the download package and our discussion.</p>
     </div>
   </section>
 
@@ -336,7 +232,7 @@ var _hmt = _hmt || [];
       <div class="section-head">
         <p class="eyebrow">Selection Guide</p>
         <h2>Replacing HALCON? Start with these dimensions</h2>
-        <p class="lead">If you are evaluating a HALCON alternative, compare licensing, deployment, SDK integration, support and cost.</p>
+        <p class="lead">Compare licensing, deployment, SDK integration, support and cost.</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -348,7 +244,6 @@ var _hmt = _hmt || [];
             <tr><td>Deployment</td><td data-label="MWWZTech">Windows / Linux / Ubuntu / Android; C / C++ / C# / Python</td><td data-label="Traditional commercial vision library (e.g. HALCON)">Runtime installation; licensing-dependent deployment</td></tr>
             <tr><td>SDK integration</td><td data-label="MWWZTech">C / C++ / C# / Python APIs + MFC / QT samples</td><td data-label="Traditional commercial vision library (e.g. HALCON)">HDevelop + proprietary API stack</td></tr>
             <tr><td>Support</td><td data-label="MWWZTech">Direct engineering support</td><td data-label="Traditional commercial vision library (e.g. HALCON)">Vendor / distributor support organization</td></tr>
-            <tr><td>Best fit</td><td data-label="MWWZTech">Positioning, metrology, morphology and similar fixed tasks</td><td data-label="Traditional commercial vision library (e.g. HALCON)">Broad feature coverage and a mature ecosystem</td></tr>
             <tr><td>Cost</td><td data-label="MWWZTech">Project-based and predictable</td><td data-label="Traditional commercial vision library (e.g. HALCON)">Typically higher, module-based pricing</td></tr>
           </tbody>
         </table>
@@ -358,140 +253,17 @@ var _hmt = _hmt || [];
     </div>
   </section>
 
-  <section class="section" id="scenarios">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Applications</p>
-        <h2>What you can build with it</h2>
-      </div>
-      <div class="cards cards-4">
-        <article class="scenario">
-          <span class="num">01</span>
-          <h3>Positioning and Alignment</h3>
-          <p>Shape matching for part location, angle correction and presence/absence checks.</p>
-        </article>
-        <article class="scenario">
-          <span class="num">02</span>
-          <h3>Dimensional Metrology</h3>
-          <p>2D metrology for length, angle, circle and line measurements.</p>
-        </article>
-        <article class="scenario">
-          <span class="num">03</span>
-          <h3>Region Processing</h3>
-          <p>Morphology for denoising, segmentation and defect-region processing.</p>
-        </article>
-        <article class="scenario">
-          <span class="num">04</span>
-          <h3>Contact Angle and Droplets</h3>
-          <p>Contact-angle measurement for wettability and surface-treatment evaluation.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="docs">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Docs and Technical Notes</p>
-        <h2>Implementation details, written down</h2>
-        <p class="lead">The development blog covers algorithm implementation, HALCON-alternative practices and engineering notes.</p>
-      </div>
-      <div class="cards cards-3">
-        <a class="link-card" href="/blog/">
-          <h3>Development Blog</h3>
-          <p>Algorithm details, HALCON-alternative practices and engineering notes.</p>
-          <span>Visit the blog →</span>
-        </a>
-        <a class="link-card" href="/blog/2026/10/15/HALCON-Perspective-Deformable-Matching-实现.html" target="_blank" rel="noopener">
-          <h3>HALCON Perspective Deformable Matching</h3>
-          <p>Implementation notes on perspective deformable matching.</p>
-          <span>Read the article →</span>
-        </a>
-        <a class="link-card" href="/blog/">
-          <h3>All Articles</h3>
-          <p>Browse more technical articles and updates.</p>
-          <span>View all →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="about">
-    <div class="wrap about-grid">
-      <div>
-        <p class="eyebrow">About MWWZTech</p>
-        <h2>Industrial vision algorithms, built to ship</h2>
-        <p>MWWZTech develops industrial machine vision algorithms and provides a lightweight alternative to HALCON. Core capabilities include shape-based template matching, 2D metrology, region morphology and dedicated measurement applications.</p>
-        <p>MFC / QT demos are available today. The production SDK supports C / C++ / C# / Python on Windows / Linux / Ubuntu / Android, with per-project licensing and customization. We care about stability on the line, integration cost and long-term maintainability.</p>
-      </div>
-      <ul class="about-list">
-        <li><strong>In-house algorithms</strong><span>Core algorithms are developed and maintained in-house.</span></li>
-        <li><strong>Evaluate first</strong><span>Download a demo and validate before you commit.</span></li>
-        <li><strong>Direct support</strong><span>Work directly with the engineering team.</span></li>
-        <li><strong>Per-project licensing</strong><span>License the modules and scale you actually need.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="faq">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">FAQ</p>
-        <h2>Questions before we start</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>Can MWWZTech replace HALCON directly?</summary>
-          <p>It is not a drop-in API replacement. It provides comparable algorithm capabilities; existing projects need an interface, operator and scenario migration assessment.</p>
-        </details>
-        <details>
-          <summary>Which platforms and languages are supported?</summary>
-          <p>C, C++, C#, Python; Windows, Linux, Ubuntu, Android; x86, x86_64, aarch64. Module availability may vary by platform — please confirm for your target setup.</p>
-        </details>
-        <details>
-          <summary>How does licensing and pricing work?</summary>
-          <p>Per project / per module. Share your application, image size and cycle-time requirements, and we will propose the right scope and quote.</p>
-        </details>
-        <details>
-          <summary>Do the demos expire?</summary>
-          <p>Demos are for evaluation. Production use requires a license; specific limits are documented in the demo package.</p>
-        </details>
-        <details>
-          <summary>Do you provide source code or customization?</summary>
-          <p>Depends on the engagement model. Custom development and technical support are available — contact us to discuss.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="contact">
-    <div class="wrap contact-grid">
-      <div>
-        <p class="eyebrow">Contact and Trial</p>
-        <h2>Tell us about your application</h2>
-        <p>Please include: application (positioning / metrology / defect / contact angle), image size, cycle-time requirement, target platform (Windows / Linux / Ubuntu / Android), language (C / C++ / C# / Python) and CPU architecture (x86 / x86_64 / aarch64). We will recommend the right modules and licensing model.</p>
-        <div class="contact-actions">
-          <a class="btn" href="mailto:mwwz@qq.com?subject=MWWZTech%20Solution%20Inquiry">Send Email</a>
-          <a class="btn btn-ghost" href="https://auth.mwwztech.com/feedback" target="_blank" rel="noopener">Submit Feedback</a>
-          <a class="btn btn-ghost" href="assets/wechat.png" target="_blank" rel="noopener" data-open-wechat>WeChat</a>
-        </div>
-        <p class="note">Email: mwwz@qq.com · You can also <a href="/register.html">register an account</a> for software license review.</p>
+    <div class="wrap">
+      <p class="eyebrow">Contact and Trial</p>
+      <h2>Tell us about your application</h2>
+      <p>Please include: application (positioning / metrology / defect / contact angle), image size, cycle-time requirement, target platform, language and CPU architecture. We will recommend the right modules and licensing model.</p>
+      <div class="contact-actions">
+        <a class="btn" href="mailto:mwwz@qq.com?subject=MWWZTech%20Solution%20Inquiry">Send Email</a>
+        <a class="btn btn-ghost" href="https://auth.mwwztech.com/feedback" target="_blank" rel="noopener">Submit Feedback</a>
+        <a class="btn btn-ghost" href="assets/wechat.png" target="_blank" rel="noopener" data-open-wechat>WeChat</a>
       </div>
-      <div class="contact-card">
-        <h3>Quick Contact</h3>
-        <div class="contact-card-body">
-          <dl>
-            <div><dt>Email</dt><dd><a href="mailto:mwwz@qq.com">mwwz@qq.com</a></dd></div>
-            <div><dt>Feedback</dt><dd><a href="https://auth.mwwztech.com/feedback" target="_blank" rel="noopener">Online form</a></dd></div>
-            <div><dt>Register</dt><dd><a href="/register.html">Create account</a></dd></div>
-            <div><dt>Blog</dt><dd><a href="/blog/">Development notes</a></dd></div>
-          </dl>
-          <figure class="wechat-figure">
-            <img src="assets/wechat.png" alt="MWWZTech WeChat QR code" width="170" height="170" loading="eager" decoding="async">
-            <figcaption>Scan to add us on WeChat</figcaption>
-          </figure>
-        </div>
-      </div>
+      <p class="note">Email: mwwz@qq.com · You can also <a href="/register.html">register an account</a> for software license review.</p>
     </div>
   </section>
 </main>
@@ -611,4 +383,5 @@ var _hmt = _hmt || [];
 <script src="assets/contact.js" defer></script>
 </body>
 </html>
+
 
