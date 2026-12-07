@@ -51,8 +51,9 @@
 .home #contact .note{margin-top:10px}
 
 @media (max-width:640px){
+  body.home{padding-top:40px}
   .top-sticky{position:static}
-  .topbar{position:sticky;top:0;z-index:60;box-shadow:0 2px 8px rgba(15,23,42,.12)}
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:70;box-shadow:0 2px 8px rgba(15,23,42,.12)}
   .contact-rail{display:none}
   .topbar-tag{display:none}
   .topbar-inner{justify-content:center;gap:24px;min-height:40px}
@@ -64,9 +65,9 @@
   .home .stats-grid strong{font-size:1rem;min-width:18px}
   .home .stats-grid span{font-size:.8rem}
   .home .cards-4{grid-template-columns:1fr;gap:8px}
-  .home .cards-4 .card{flex-direction:row;align-items:stretch;gap:0}
-  .home .cards-4 .card-media{width:96px;flex:none;aspect-ratio:auto;border-right:1px solid var(--border)}
-  .home .cards-4 .card-media img{height:100%;object-fit:cover}
+  .home .cards-4 .card{flex-direction:row;align-items:center;gap:0}
+  .home .cards-4 .card-media{width:48%;max-width:210px;flex:0 0 48%;aspect-ratio:auto;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:4px;background:#eef2f7}
+  .home .cards-4 .card-media img{width:100%;height:auto;object-fit:contain}
   .home .cards-4 .card-body{padding:10px 12px;gap:4px;justify-content:center}
   .home .cards-4 .tags{display:none}
   .home .cards-4 .card-body h4{font-size:.95rem}
