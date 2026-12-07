@@ -25,6 +25,9 @@ SITE = "https://www.mwwztech.com"
 SITE_NAME = "MWWZTech"
 TODAY = datetime.date.today().isoformat()
 
+# Google AdSense：放在每个页面 <head> 中，配合关闭 Auto ads 使用
+ADSENSE_SCRIPT = """<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-47858460484875616" crossorigin="anonymous"></script>"""
+
 MD = mistune.create_markdown(
     escape=False,
     plugins=["strikethrough", "table", "url", "task_lists"],
@@ -117,6 +120,7 @@ def page_shell(title, description, canonical, body, extra_head="", body_class=""
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
 {extra_head}
+{ADSENSE_SCRIPT}
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">跳到主要内容</a>
