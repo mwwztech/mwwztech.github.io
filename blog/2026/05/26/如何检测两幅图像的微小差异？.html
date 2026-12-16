@@ -40,7 +40,7 @@
 <article class="post">
   <p class="post-meta"><a href="/blog/">开发笔记</a> · 2026-05-26 · variation model · mwwz</p>
   <h1>如何检测两幅图像的微小差异？</h1>
-  <div class="post-content"><p>在机器视觉（如 AOI 自动光学检测、印刷包装检测）中，对比两幅图像的微小差异是核心任务。通常，完整的检测链路包含三个核心阶段：<strong>严格对齐 $\rightarrow$ 差异提取 $\rightarrow$ 综合决策</strong>。</p>
+  <div class="post-content"><p>在机器视觉（如 AOI 自动光学检测、印刷包装检测）中，对比两幅图像的微小差异是核心任务。通常，完整的检测链路包含三个核心阶段：<strong>严格对齐 <span class="math">\(\rightarrow\)</span> 差异提取 <span class="math">\(\rightarrow\)</span> 综合决策</strong>。</p>
 <blockquote>
 <p>📌 <strong>核心前提：图像必须严格对齐</strong>
 任何对比算法的前提都是空间位置的统一。通常需要使用 <strong>模板匹配（Template Matching）</strong> 等几何定位算子，计算出目标物体的仿射变换矩阵（Affine Transformation），将其校正到与标准模板完全一致的像素坐标系下（通常需要达到亚像素级精度）。</p>
@@ -61,7 +61,7 @@
 $$</p>
 <ol start="2">
 <li><strong>噪声剔除</strong>：由于相机噪声或微小对齐误差，边缘通常会有伪报错。一般需先进行<strong>高斯滤波</strong>降噪，再通过<strong>形态学闭运算</strong>（Morphology Close）连接断开的缺陷。</li>
-<li><strong>阈值分割</strong>：设定灰度阈值 $T$，提取差异值超过该阈值的像素连通域（Connected Components），即为潜在缺陷。</li>
+<li><strong>阈值分割</strong>：设定灰度阈值 <span class="math">\(T\)</span>，提取差异值超过该阈值的像素连通域（Connected Components），即为潜在缺陷。</li>
 </ol>
 </li>
 </ul>
@@ -89,7 +89,7 @@ $$</p>
 <p>获取到上述差异（像素块或距离曲线）后，如何将其转化为产线最终的 <code>OK/NG</code>（合格/不合格）结论？这就是<strong>差异反馈与评分机制</strong>。</p>
 <h3>实现逻辑</h3>
 <p>我们不能简单地因为“有一个像素不同”就报废产品。通常会将提取到的差异特征作为“扣分项”，反作用于定位算子的原始得分（如模板匹配的得分）：</p>
-<p>$$\text{最终得分} = \text{定位基础分} - \sum (\text{权重} \times \text{缺陷特征})$$</p>
+<p><span class="math">\($\text{最终得分} = \text{定位基础分} - \sum (\text{权重} \times \text{缺陷特征})\)</span>$</p>
 <ul>
 <li><strong>多维度扣分项</strong>：<ul>
 <li><strong>面积项</strong>：缺陷像素的总面积占目标区域的比例。</li>

@@ -88,29 +88,29 @@
 
 <h3>3. 调和插值生成稠密形变场</h3>
 <h4>3.1 为什么位移场要满足拉普拉斯方程？</h4>
-<p>想象位移场 $u(x,y)$ 是一张<strong>橡皮膜</strong>的高度。你希望这张膜：</p>
+<p>想象位移场 <span class="math">\(u(x,y)\)</span> 是一张<strong>橡皮膜</strong>的高度。你希望这张膜：</p>
 <ul>
 <li>在已知点（控制点）处被固定到指定高度；</li>
 <li>在其他地方尽可能&quot;平坦&quot;，没有褶皱。</li>
 </ul>
 <p>数学上，<strong>曲面的弯曲程度</strong>由它的<strong>拉普拉斯算子</strong>衡量：</p>
-<p>$$
+<div class="math">$$
 \nabla^2 u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}
-$$</p>
+$$</div>
 <ul>
-<li>若 $\nabla^2 u = 0$，曲面在局部是&quot;平&quot;的，没有凸起或凹陷；</li>
-<li>满足 $\nabla^2 u = 0$ 的函数称为<strong>调和函数</strong>。</li>
+<li>若 <span class="math">\(\nabla^2 u = 0\)</span>，曲面在局部是&quot;平&quot;的，没有凸起或凹陷；</li>
+<li>满足 <span class="math">\(\nabla^2 u = 0\)</span> 的函数称为<strong>调和函数</strong>。</li>
 </ul>
 <p>因此，<strong>要求位移场满足拉普拉斯方程，等价于要求它在约束点之间以最平滑的方式过渡</strong>。</p>
 <h4>3.2 二维拉普拉斯算子</h4>
-<p>将 $x$ 和 $y$ 方向的二阶导数合并，离散形式为：</p>
-<p>$$
+<p>将 <span class="math">\(x\)</span> 和 <span class="math">\(y\)</span> 方向的二阶导数合并，离散形式为：</p>
+<div class="math">$$
 \nabla^2 u \approx [u(x+1,y) + u(x-1,y) + u(x,y+1) + u(x,y-1)] - 4u(x,y)
-$$</p>
+$$</div>
 <p>令其等于 0（拉普拉斯方程）：</p>
-<p>$$
+<div class="math">$$
 u(x,y) = \frac{u(x+1,y) + u(x-1,y) + u(x,y+1) + u(x,y-1)}{4}
-$$</p>
+$$</div>
 <p>上式即标准的五点法平滑核，代码中可直接用卷积实现。</p>
 <h4>3.3 Jacobi 迭代求解稠密形变场</h4>
 <p>以稀疏位移场中的匹配点为约束，对其余像素反复应用 3.2 节的五点平滑核进行 Jacobi 迭代，直至收敛，即可得到平滑的稠密形变场。其中，匹配点的位移在迭代过程中始终保持不变。</p>

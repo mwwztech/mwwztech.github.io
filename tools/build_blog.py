@@ -30,7 +30,7 @@ ADSENSE_SCRIPT = """<script async src="https://pagead2.googlesyndication.com/pag
 
 MD = mistune.create_markdown(
     escape=False,
-    plugins=["strikethrough", "table", "url", "task_lists"],
+    plugins=["strikethrough", "table", "url", "task_lists", "math"],
 )
 
 
@@ -293,8 +293,8 @@ def build():
 
         extra_head = ""
         if p["math"]:
-            extra_head = """<script>
-window.MathJax = {tex: {inlineMath: [['$','$']], displayMath: [['$$','$$']]}};
+            extra_head = r"""<script>
+window.MathJax = {tex: {inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']]}};
 </script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>"""
 
